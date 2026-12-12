@@ -182,3 +182,9 @@ body{transition:background-color .65s ease,color .65s ease}
 :root:not([data-theme=light]) .bio-stencil .colony-active .cell-grain{fill:var(--accent);opacity:.55}
 @media(max-width:760px){header{padding:20px 0;gap:12px}header .wordmark{font-size:23px}header nav{font-size:20px;gap:14px}header nav a{min-height:36px}}
 @media(prefers-reduced-motion:reduce){html,body,.theme-toggle,.theme-toggle .theme-thumb,.theme-on,.theme-off,.bio-stencil *{transition:none!important}}
+
+/* iOS-style I/O switch markings. */
+.theme-on{left:19px}.theme-off{right:16px}
+.theme-on i,.theme-off i{display:block;box-sizing:border-box}
+.theme-on i{height:12px;width:1.5px;background:currentColor;border-radius:1px}
+.theme-off i{height:11px;width:11px;border:1.5px solid currentColor;border-radius:50%}
