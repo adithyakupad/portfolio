@@ -19,7 +19,7 @@ export default function Research() {
           <h2>Divergent Local Surface Pocket Remodeling and Global Stability Changes in ALS-Linked SOD1 Mutations</h2>
           <p><strong>Adithya Karthik Upadhyayula</strong>, Anil Kumar Kalvala, David Paul</p>
           <p className="meta">Unpublished manuscript · 2026</p>
-          <p>Using fpocket and FoldX, we compared mutation-proximal surface pocket geometry with predicted global stability across three ALS-linked SOD1 variants. G93A exhibited the largest pocket collapse (approximately 46%), whereas H46R showed the greatest predicted destabilization despite minimal pocket volume loss. The exploratory findings suggest that local surface geometry provides complementary information to global stability estimates.</p>
+          <p>Using fpocket and FoldX, we compared mutation-proximal surface pocket geometry with predicted global stability across three ALS-linked SOD1 variants. G93A exhibited the largest pocket collapse (approximately 46%), whereas H46R showed the greatest predicted destabilization despite minimal pocket volume loss. The local pocket-volume and global stability rankings differed across the three variants.</p>
           <div className="links"><Link href="/projects/sod1">Project details ↗</Link><a href="https://github.com/adithyakupad/SOD1-localvglobal-scripts">Code ↗</a></div>
         </div>
       </article>

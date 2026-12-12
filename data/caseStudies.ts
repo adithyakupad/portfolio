@@ -1,73 +1,296 @@
 type Section={heading:string;paragraphs:string[];metrics?:{label:string;value:string}[]};
 type Study={context:string;summary:string;sections:Section[];sources?:{label:string;href:string}[]};
 export const caseStudies:Record<string,Study>={
- proteinmod:{
- context:"Independent research · Computational biology",
- summary:"A reproducible benchmark for protein mutation-effect prediction, designed to investigate when richer representations and more expressive models actually improve biological generalization.",
- sections:[
- {heading:"The question",paragraphs:["Predicting the consequences of amino-acid substitutions is important for understanding proteins and prioritizing experiments. A model that performs well on familiar sequences may fail when applied to a different protein or family. ProteinMod investigates this gap rather than treating within-dataset accuracy as sufficient evidence of generalization."]},
- {heading:"What I built",paragraphs:["The benchmark compares classical sequence models, frozen ESM-2 and ProteinMPNN representations, structural features, residue graph networks, cross-attention, and limited ESM-2 fine-tuning. The pipeline also includes assay-aware evaluation, uncertainty experiments and explicit controls for structural information.","The matched family benchmark distinguishes held-out variants, proteins and families. Models are evaluated on common cohorts and fixed roles, with correlations aggregated across proteins or families rather than pooling incompatible assay measurements."]},
- {heading:"Results",paragraphs:["On the documented M12 stability-effect ranking benchmark, eight domains across four Pfam families contribute 768 measured variants. Structural ridge and frozen ESM-2 ridge remain competitive with the more complex architectures in the held-out-family setting. Bidirectional cross-attention and last-block ESM-2 LoRA did not consistently improve transfer.","The M19 expanded ridge search also produced a negative result: validation-selected correlation was 0.1471 versus the historical unscaled ESM ridge result of 0.3449, on a reused development cohort. The project preserves unsuccessful experiments rather than retrospectively selecting only favorable outcomes."],metrics:[{label:"Structural ridge · held-out family Spearman",value:"0.4298"},{label:"Frozen ESM-2 ridge · held-out family Spearman",value:"0.4008"},{label:"Bidirectional cross-attention · held-out family Spearman",value:"0.3503"},{label:"Last-block ESM-2 LoRA · held-out family Spearman",value:"0.3426"}]},
- {heading:"Why it matters",paragraphs:["These experiments motivate a more careful study of the factors that constrain biological prediction, including representation quality, supervision, preprocessing and distribution shift. Model complexity alone is not a reliable substitute for rigorous comparisons.","The conclusions are restricted to the measured benchmark. Independent four-family confirmation remains blocked; these results do not establish a universal biological prediction advantage or prove fundamental non-identifiability."]}
- ],sources:[{label:"ProteinMod benchmark and qualification scope",href:"https://github.com/adithyakupad/proteinmod"},{label:"Matched family benchmark report",href:"https://github.com/adithyakupad/proteinmod/blob/main/benchmarks/m12/REPORT.md"},{label:"M19 controlled development report",href:"https://github.com/adithyakupad/proteinmod/blob/main/benchmarks/m19/REPORT.md"}]
- },
- neuromancer:{
- context:"Independent research · Computational neuroscience and control",
- summary:"An in-silico research platform for investigating stimulation-response identification, adaptive feedback, spiking plasticity and neural reservoir computation.",
- sections:[
- {heading:"The question",paragraphs:["A neural interface must operate on a biological system whose response can change over time. NEUROMANCER explores how simulated spiking networks respond to stimulation, whether their dynamics can be identified from observations, and whether adaptive feedback improves control."]},
- {heading:"What I built",paragraphs:["The qualified core uses Brian2 excitatory and inhibitory leaky integrate-and-fire networks with system identification using FIR, ARX and recursive least squares, and feedback through proportional-integral and model predictive control. Later experiments explore reward-modulated spike-timing-dependent plasticity and temporal decoding.","An experimental Cortical Labs SDK simulator adapter also provides a causal software stimulation-response loop. It is distinct from the independently qualified Brian2 core and is not a physical device integration."]},
- {heading:"Results",paragraphs:["In the preserved V1 tracking comparison, adaptive RLS-MPC improved on fixed MPC but did not outperform the simpler PI controller. The later SDK fixture demonstrated causal software execution but failed to improve tracking over its frozen no-pulse control. Plasticity and reservoir advantages remain inconclusive."],metrics:[{label:"PI cumulative tracking error",value:"11.46875 Hz·s"},{label:"Adaptive RLS-MPC cumulative tracking error",value:"13.12922 Hz·s"},{label:"Fixed MPC cumulative tracking error",value:"18.97781 Hz·s"}]},
- {heading:"Why it matters",paragraphs:["The work separates engineering feasibility from scientific benefit: a functioning closed loop does not establish that adaptation improves control. This distinction is essential when developing future neural interfaces.","All results are simulation-based. There has been no living-neuron or physical hardware execution, no hard-real-time guarantee, and the experimental SDK adapter remains reliability-unqualified."]}
- ],sources:[{label:"NEUROMANCER research repository",href:"https://github.com/adithyakupad/neuromancer"},{label:"V2 evidence ledger",href:"https://github.com/adithyakupad/neuromancer/blob/main/reports/V2_EVIDENCE_LEDGER.md"}]
- },
- limbo:{
- context:"Georgia Tech Medical Robotics Club · Software / DSP · Ongoing",
- summary:"Signal processing and machine learning for translating muscle activity into prosthetic control commands.",
- sections:[
- {heading:"The problem",paragraphs:["Electromyography measures electrical activity associated with muscle activation. Translating these signals into useful prosthetic commands requires a pipeline that can handle noisy and variable input while responding reliably to the user."]},
- {heading:"My contribution",paragraphs:["I work on the software and digital signal processing side of Project LIMBO at Georgia Tech Medical Robotics. The pipeline spans acquisition, filtering, normalization, feature representation and machine learning for control. My focus is the computational connection between muscle activity and a responsive prosthetic system."]},
- {heading:"Progress and significance",paragraphs:["The project is ongoing. The intended contribution is a more reliable signal-to-command pipeline that can support responsive prosthetic control. Quantitative performance and end-to-end validation results will be added when they are available and cleared to share."]}
- ]
- },
- instinct:{
- context:"HackGT 2026 · Collaborative engineering project",
- summary:"A wearable sensory augmentation system that monitors the environment outside a responder's immediate attention and conveys relevant physical risks through directional haptic feedback.",
- sections:[
- {heading:"The problem",paragraphs:["Emergency responders may need to concentrate on patient care while people and objects move around them. A visual notification can demand more of the same attention that is already occupied. INSTINCT explores whether directional tactile cues can communicate useful environmental information without requiring the responder to look away."]},
- {heading:"What we built",paragraphs:["We co-developed a camera-to-haptics prototype combining computer vision, person tracking, a physics-based temporal state estimator, task-conditioned attention logic, and a serial connection to wearable haptic hardware. Rather than inferring intent, the system estimates observable motion and possible physical conflict."]},
- {heading:"Results",paragraphs:["The project was demonstrated at HackGT. The prototype establishes a tangible example of converting environmental perception into directional sensory feedback. The public demo is linked above; it is not evidence of clinical effectiveness or validated field safety."]},
- {heading:"Why it matters",paragraphs:["INSTINCT explores sensory augmentation as a practical human-machine interface. The goal is not simply to detect more objects, but to deliver information in a form that is useful given the user's current task."]}
- ]
- },
- "lk-dfba":{
- context:"Computational biology · Open-source work",
- summary:"Work involving linear-kinetics dynamic flux balance analysis, a constraint-based framework for modeling metabolic concentrations and reaction fluxes over time.",
- sections:[
- {heading:"The problem",paragraphs:["Steady-state flux balance analysis describes feasible metabolic reaction fluxes under stoichiometric constraints. Modeling changing metabolite concentrations and regulatory interactions requires additional temporal structure. LK-DFBA introduces linear kinetic constraints to describe such dynamics."]},
- {heading:"The computational approach",paragraphs:["The existing MATLAB framework constructs a time-discretized optimization problem from a stoichiometric matrix, metabolite concentration bounds, flux bounds and kinetic interactions. Regulatory parameters describe concentration-dependent flux constraints and can be fitted to concentration and flux time-course data."]},
- {heading:"Scope and importance",paragraphs:["My interest in this work is how constrained optimization can be used to model biological dynamics in a computationally tractable way. The repository contains established upstream scientific code; I do not claim authorship of that framework. A detailed account of my specific contribution and its validation will be added once verified."]}
- ],sources:[{label:"LK-DFBA source repository",href:"https://github.com/adithyakupad/lk-dfba"},{label:"Simulation implementation",href:"https://github.com/adithyakupad/lk-dfba/blob/master/libLKDFBA/calcLKDFBA.m"}]
- },
- sod1:{
- context:"First-author research manuscript · 2026 · Unpublished",
- summary:"Divergent Local Surface Pocket Remodeling and Global Stability Changes in ALS-Linked SOD1 Mutations, by Adithya Karthik Upadhyayula, Anil Kumar Kalvala and David Paul. This exploratory computational study investigates whether local structural remodeling and predicted global stability describe the same effects of ALS-linked SOD1 mutations.",
- sections:[
- {heading:"The question",paragraphs:["Global folding free energy estimates summarize predicted destabilization but do not identify where surface geometry changes occur. We investigated whether mutation-proximal surface pocket remodeling tracks global stability across A4V, G93A and H46R, representing distinct structural regions of SOD1."]},
- {heading:"Methods and implementation",paragraphs:["We selected wild-type and mutant crystal structures from the RCSB Protein Data Bank, applied a common preprocessing pipeline, and aligned the structures using PyMOL. We detected pockets independently using fpocket and selected the pocket closest to the mutated residue's C-alpha atom, with spatial matching to the wild-type reference.","Pocket volume was the primary geometric endpoint. We compared absolute and relative volume changes, examined local solvent-accessible surface area within a 6 Å shell, and used FoldX to estimate global folding free energy differences. Python scripts handled pocket matching, delta calculations and rank-order comparisons."]},
- {heading:"Results",paragraphs:["The manuscript reports that G93A had the largest mutation-proximal pocket collapse, while A4V showed expansion and H46R showed relatively little volume loss. All three variants had positive predicted FoldX ΔΔG values, but the global destabilization ranking differed from the ranking by absolute pocket volume change.","G93A's mutation-proximal pocket ranked first in absolute and relative volume disruption among detected pockets in its structure; A4V and H46R ranked second and third, respectively, as reported in the manuscript. Local SASA also showed a different pattern from pocket volume change."],metrics:[{label:"A4V · pocket volume change",value:"+71.0 Å³ (+28.3%)"},{label:"G93A · pocket volume change",value:"−144.4 Å³ (−46.0%)"},{label:"H46R · pocket volume change",value:"−11.8 Å³ (−3.3%)"},{label:"A4V · predicted FoldX ΔΔG",value:"+7.35 kcal/mol"},{label:"G93A · predicted FoldX ΔΔG",value:"+15.93 kcal/mol"},{label:"H46R · predicted FoldX ΔΔG",value:"+25.98 kcal/mol"}]},
- {heading:"Why it matters",paragraphs:["Within this three-variant comparison, local pocket geometry and predicted global stability captured different aspects of mutation-associated structural change. The results motivate using spatially resolved geometric descriptors alongside global energetic estimates rather than relying on a single stability metric."]},
- {heading:"Limitations and publication status",paragraphs:["This is an unpublished, exploratory manuscript, not a preprint or peer-reviewed publication. The study uses three variants, static crystal structures and one pocket-detection method. FoldX values are computational estimates, and spatially matched pockets may differ in identity or location. The findings do not establish a general correlation, clinical severity relationship, binding affinity or druggability.","Future work could extend the analysis to larger SOD1 cohorts, conformational ensembles and other ALS-linked proteins. Preprint submission is planned but has not occurred."]}
- ],sources:[{label:"SOD1 analysis scripts",href:"https://github.com/adithyakupad/SOD1-localvglobal-scripts"}]
- },
- jarvis:{
- context:"Independent software engineering · macOS",
- summary:"A local-first personal knowledge and memory system that keeps authoritative information separate from replaceable language models and derived retrieval indexes.",
- sections:[
- {heading:"The problem",paragraphs:["A useful long-term assistant needs reliable memory, continuity and correction. Treating a language model or vector index as the sole authority makes it difficult to inspect what is stored, recover from errors or preserve the history of changing information."]},
- {heading:"What I built",paragraphs:["JARVIS uses an explicit canonical memory layer for evidence, people, projects and concepts, with source-backed consolidation, correction and historical retrieval. Derived semantic indexes are rebuildable, and models act as processors rather than as the authority over stored memory.","The current Swift implementation provides a local text interface, bounded context selection, an Obsidian bridge, backup and restore, and an experimental voice stack with local speech recognition, voice activity detection and interruption handling."]},
- {heading:"Results",paragraphs:["The local text and memory layer is qualified for its documented scope, including a bounded 250,000-record capacity profile. The voice layer remains experimental and has not completed human conversational qualification."],metrics:[{label:"Documented bounded local capacity profile",value:"250,000 records"}]},
- {heading:"Why it matters",paragraphs:["The architecture explores trustworthy personal computation through inspectable state, provenance and local control. It deliberately separates demonstrated local-memory capabilities from unqualified voice integration, autonomous tools and cross-device synchronization."]}
- ],sources:[{label:"JARVIS repository and scope",href:"https://github.com/adithyakupad/jarvis"},{label:"Local retrieval setup",href:"https://github.com/adithyakupad/jarvis/blob/main/docs/product/scalable-semantic-retrieval.md"}]
- }
+  "proteinmod": {
+    "context": "Independent research · Computational biology",
+    "summary": "I developed ProteinMod to study protein mutation-effect prediction and the factors that determine whether a model transfers to unfamiliar proteins and families.",
+    "sections": [
+      {
+        "heading": "Representation and modeling",
+        "paragraphs": [
+          "I built a Python benchmarking pipeline that combines sequence-based representations with structural information. It compares one-hot ridge regression, frozen ESM-2 and ProteinMPNN embeddings, residue-level graph neural networks, bidirectional cross-attention and ESM-2 LoRA. The graph implementation uses residue and edge features for message passing, while the hybrid regressor masks padded mutation positions during attention.",
+          "I organized the experiments around variant-, protein- and family-held-out splits. The family runner records model selection, fixed seeds, predictions and per-family correlations; the ridge geometry experiments isolate the effects of preprocessing and regularization. The pipeline also covers assay metadata, stability/function multitask learning and uncertainty calibration."
+        ]
+      },
+      {
+        "heading": "Results",
+        "paragraphs": [
+          "Across eight domains, four Pfam families and 768 measured variants in the M12 stability-effect ranking benchmark, structural ridge achieved the strongest held-out-family correlation among the four models shown below. Frozen embeddings remained competitive with graph networks and attention-based models.",
+          "In a separate controlled development cohort, unscaled ESM ridge reached 0.3449 versus 0.2044 for scaled ESM ridge. The M19 expanded validation-selected ridge search reached 0.1471. These experiments shifted my attention from architectural complexity toward representation geometry, supervision and evaluation design."
+        ],
+        "metrics": [
+          {
+            "label": "Structural ridge · family-held-out Spearman",
+            "value": "0.4298"
+          },
+          {
+            "label": "Frozen ESM-2 ridge",
+            "value": "0.4008"
+          },
+          {
+            "label": "Bidirectional cross-attention",
+            "value": "0.3503"
+          },
+          {
+            "label": "Last-block ESM-2 LoRA",
+            "value": "0.3426"
+          }
+        ]
+      },
+      {
+        "heading": "Research direction",
+        "paragraphs": [
+          "ProteinMod is now the experimental platform for my work on biological AI generalization and identifiability. I am particularly interested in separating the effects of representation, model capacity and available biological measurements."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Family experiment implementation",
+        "href": "https://github.com/adithyakupad/proteinmod/blob/main/src/proteinmod/family_experiments.py"
+      },
+      {
+        "label": "Edge-aware graph model",
+        "href": "https://github.com/adithyakupad/proteinmod/blob/main/src/proteinmod/edge_gnn.py"
+      },
+      {
+        "label": "Cross-attention implementation",
+        "href": "https://github.com/adithyakupad/proteinmod/blob/main/src/proteinmod/hybrid.py"
+      },
+      {
+        "label": "Matched family benchmark",
+        "href": "https://github.com/adithyakupad/proteinmod/blob/main/benchmarks/m12/REPORT.md"
+      },
+      {
+        "label": "M19 experiments",
+        "href": "https://github.com/adithyakupad/proteinmod/blob/main/benchmarks/m19/REPORT.md"
+      }
+    ]
+  },
+  "neuromancer": {
+    "context": "Independent research · Computational neuroscience and control",
+    "summary": "I built NEUROMANCER to study how to identify and control the dynamics of simulated spiking neural networks, with the longer-term goal of interfacing with living neural systems.",
+    "sections": [
+      {
+        "heading": "Neural simulation and system identification",
+        "paragraphs": [
+          "The Brian2 substrate models excitatory and inhibitory spiking populations and exposes a command/receipt interface for stimulation and observation. I developed experiments comparing finite impulse response and autoregressive models, ridge initialization and recursive least squares for online identification. A residual CUSUM detector tracks changes in stimulation-response dynamics.",
+          "I separated forecast timing from observation availability so online updates can be evaluated causally. The control layer projects commands into amplitude and slew constraints, and compares PI, fixed MPC and adaptive RLS-MPC policies."
+        ]
+      },
+      {
+        "heading": "Results",
+        "paragraphs": [
+          "On the V1 development tracking experiment, adaptive RLS-MPC reduced cumulative error by approximately 31% relative to fixed MPC; PI performed best. That result motivated a closer look at when adaptive identification actually adds value over simple feedback.",
+          "I also extended the platform to reward-modulated spiking plasticity, temporal decoding, reservoir experiments and a Cortical Labs SDK simulator adapter. The SDK experiments established a causal software stimulation-response loop; the platform's experiments so far are in silico."
+        ],
+        "metrics": [
+          {
+            "label": "PI cumulative tracking error",
+            "value": "11.46875 Hz·s"
+          },
+          {
+            "label": "Adaptive RLS-MPC",
+            "value": "13.12922 Hz·s"
+          },
+          {
+            "label": "Fixed MPC",
+            "value": "18.97781 Hz·s"
+          }
+        ]
+      },
+      {
+        "heading": "Research direction",
+        "paragraphs": [
+          "I am interested in the intersection of adaptive control and neural computation: how to estimate changing dynamics, deliver feedback at the right time and understand the computational capabilities of spiking networks."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Online identification",
+        "href": "https://github.com/adithyakupad/neuromancer/blob/main/src/neuromancer/online_identify.py"
+      },
+      {
+        "label": "Feedback control",
+        "href": "https://github.com/adithyakupad/neuromancer/blob/main/src/neuromancer/control.py"
+      },
+      {
+        "label": "Brian2 substrate",
+        "href": "https://github.com/adithyakupad/neuromancer/blob/main/src/neuromancer/substrate.py"
+      },
+      {
+        "label": "Evidence ledger",
+        "href": "https://github.com/adithyakupad/neuromancer/blob/main/reports/V2_EVIDENCE_LEDGER.md"
+      }
+    ]
+  },
+  "instinct": {
+    "context": "HackGT 2026 · Collaborative engineering",
+    "summary": "Aadhav and I built INSTINCT, a wearable system that converts information about approaching objects and people into directional tactile cues so emergency responders can keep their attention on patient care.",
+    "sections": [
+      {
+        "heading": "The system",
+        "paragraphs": [
+          "Our prototype combines a live camera feed, YOLO person detection, tracking, a physics-based state estimator and a task-aware attention policy. The estimator uses changes in apparent size and bearing to estimate approach and time to contact. The attention policy weighs physical risk against interruption cost before selecting a left, right or neutral cue."
+        ]
+      },
+      {
+        "heading": "My contribution",
+        "paragraphs": [
+          "I owned the hardware and haptic integration lane: ESP32 firmware, the serial communication interface, actuator mapping and manual task-state controls. The host bridge maintains a recurring command stream and uses a READY handshake; the firmware drives directional vibration cues. I also worked on the portable camera and network setup, including Raspberry Pi camera feeds, a private wireless network and wearable hardware integration.",
+          "For the next iteration, my assigned research lane was front-camera task and attention recognition, estimating interruption cost from the responder's activity rather than relying on a manual task selector."
+        ]
+      },
+      {
+        "heading": "Demonstration",
+        "paragraphs": [
+          "We verified the live camera-to-haptic pipeline, including persistent tracking, approach-triggered tactile feedback and manual assessment/CPR task selection. On the bench, a single ESP32 controlled two I2C Modulino Vibro actuators with distinct left and right addresses. The working camera-to-actuator demonstration was the core result of the project."
+        ]
+      }
+    ]
+  },
+  "lk-dfba": {
+    "context": "Styczynski Lab · Open-source scientific software",
+    "summary": "I identified and fixed a regression-fitting bug in the Styczynski Lab's MATLAB implementation of Linear Kinetics Dynamic Flux Balance Analysis.",
+    "sections": [
+      {
+        "heading": "The framework",
+        "paragraphs": [
+          "LK-DFBA extends steady-state flux balance analysis to time-dependent metabolite concentrations using linear kinetic constraints. The framework fits concentration-dependent flux bounds to time-course data, retaining a tractable constrained optimization formulation."
+        ]
+      },
+      {
+        "heading": "My contribution",
+        "paragraphs": [
+          "I reproduced a failure in the generated branch-fitting scripts and traced it to inconsistent regression identifiers. The scripts passed R and R+ rather than the LR and LR+ identifiers expected by the fitting function. I corrected the generated identifiers and fixed a related fprintf error by using curly-brace indexing to extract the character vector from a MATLAB cell array."
+        ]
+      },
+      {
+        "heading": "Validation",
+        "paragraphs": [
+          "I verified that the corrected LR identifier reached the intended regression-fitting pathway and submitted the fix to the lab's official repository. This was a scientific software debugging and reproducibility contribution."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Upstream pull request #1",
+        "href": "https://github.com/gtStyLab/lk-dfba/pull/1"
+      },
+      {
+        "label": "Source repository",
+        "href": "https://github.com/adithyakupad/lk-dfba"
+      }
+    ]
+  },
+  "sod1": {
+    "context": "First-author manuscript · 2026 · Unpublished",
+    "summary": "I investigated whether local surface pocket remodeling and predicted global stability capture the same mutation-associated changes in ALS-linked SOD1 variants.",
+    "sections": [
+      {
+        "heading": "Structural analysis",
+        "paragraphs": [
+          "We compared wild-type SOD1 with A4V, G93A and H46R using crystal structures from the Protein Data Bank. I developed Python scripts to standardize PDB inputs, parse fpocket outputs, identify mutation-proximal pockets using residue coordinates and compare geometric descriptors with the wild-type reference.",
+          "The analysis calculates pocket-volume, score and druggability differences, nearest-centroid pocket matching and within-structure disruption rankings. We also examined local solvent-accessible surface area within a 6 Å shell and estimated global folding free energy changes using FoldX."
+        ]
+      },
+      {
+        "heading": "Results",
+        "paragraphs": [
+          "G93A showed the largest mutation-proximal pocket collapse, while A4V expanded and H46R changed comparatively little. H46R nevertheless had the largest predicted global destabilization. The local geometry and global stability rankings differed across the three variants, motivating the use of complementary structural descriptors."
+        ],
+        "metrics": [
+          {
+            "label": "A4V · pocket volume change",
+            "value": "+71.0 Å³ (+28.3%)"
+          },
+          {
+            "label": "G93A · pocket volume change",
+            "value": "−144.4 Å³ (−46.0%)"
+          },
+          {
+            "label": "H46R · pocket volume change",
+            "value": "−11.8 Å³ (−3.3%)"
+          },
+          {
+            "label": "A4V · predicted FoldX ΔΔG",
+            "value": "+7.35 kcal/mol"
+          },
+          {
+            "label": "G93A · predicted FoldX ΔΔG",
+            "value": "+15.93 kcal/mol"
+          },
+          {
+            "label": "H46R · predicted FoldX ΔΔG",
+            "value": "+25.98 kcal/mol"
+          }
+        ]
+      },
+      {
+        "heading": "Manuscript",
+        "paragraphs": [
+          "Divergent Local Surface Pocket Remodeling and Global Stability Changes in ALS-Linked SOD1 Mutations. Adithya Karthik Upadhyayula, Anil Kumar Kalvala and David Paul."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Pocket detection",
+        "href": "https://github.com/adithyakupad/SOD1-localvglobal-scripts/blob/main/scripts/pocket_detection.py"
+      },
+      {
+        "label": "Relative pocket disruption",
+        "href": "https://github.com/adithyakupad/SOD1-localvglobal-scripts/blob/main/scripts/pocket_relative_disruption.py"
+      },
+      {
+        "label": "Rank-order robustness",
+        "href": "https://github.com/adithyakupad/SOD1-localvglobal-scripts/blob/main/scripts/rank_order_robustness.py"
+      }
+    ]
+  },
+  "jarvis": {
+    "context": "Independent software engineering · macOS",
+    "summary": "I built JARVIS as a local-first personal knowledge system with explicit, persistent memory and replaceable language models.",
+    "sections": [
+      {
+        "heading": "Memory architecture",
+        "paragraphs": [
+          "The Swift implementation separates domain contracts, canonical storage and cognitive runtime. I designed the memory system around evidence, entities, semantic consolidation, corrections and historical retrieval. Canonical records remain authoritative while vector indexes serve as rebuildable retrieval projections.",
+          "The context-selection layer ranks explicit references, exact scope, active tasks and semantic similarity, then selects evidence within a bounded context budget. The knowledge bridge ingests Obsidian Markdown with source provenance and supports versioned export, keeping imported observations separate from explicitly adopted memory."
+        ]
+      },
+      {
+        "heading": "Local operation and voice",
+        "paragraphs": [
+          "I developed a local text interface, backup and restore, semantic-index rebuild and retrieval diagnostics. The documented local memory capacity profile covers 250,000 records.",
+          "I also developed an experimental voice runtime with microphone capture, local whisper.cpp speech recognition, voice activity detection, turn detection, interruption handling and Apple speech output."
+        ]
+      },
+      {
+        "heading": "Design objective",
+        "paragraphs": [
+          "The aim is a personal computational assistant whose memory can be inspected, corrected and recovered independently of the underlying language model."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Memory coordinator",
+        "href": "https://github.com/adithyakupad/jarvis/blob/main/Sources/CognitiveRuntime/MemoryCoordinator.swift"
+      },
+      {
+        "label": "Context selection",
+        "href": "https://github.com/adithyakupad/jarvis/blob/main/Sources/CognitiveRuntime/ContextSelection.swift"
+      },
+      {
+        "label": "Knowledge bridge",
+        "href": "https://github.com/adithyakupad/jarvis/blob/main/Sources/CognitiveRuntime/KnowledgeBridge.swift"
+      },
+      {
+        "label": "Voice runtime",
+        "href": "https://github.com/adithyakupad/jarvis/tree/main/Packages/VoiceRuntime"
+      }
+    ]
+  }
 };
