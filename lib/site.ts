@@ -12,6 +12,7 @@ export const socialLinks = [
   { label: "Email", href: "mailto:aupadhyayula6@gatech.edu" },
   { label: "GitHub", href: "https://github.com/adithyakupad" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/adithya-upadhyayula-405701336/" },
+  { label: "X", href: "https://x.com/AdithyaUpad" },
   { label: "Instagram", href: "https://www.instagram.com/upadfilm/" },
 ] as const;
 
