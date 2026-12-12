@@ -11,5 +11,6 @@ export default function Home(){
  <p>I&apos;m particularly interested in what biological systems can teach us about intelligence, what machine learning can reveal about biology, and how we can build reliable interfaces between biological and artificial systems. These questions shape my interests in biological AI, synthetic biology, and neural interfaces.</p>
  <p>Currently, I&apos;m investigating generalization and identifiability in biological AI through <Link href="/projects/proteinmod">ProteinMod</Link>. I&apos;m also an undergraduate researcher at Georgia Tech&apos;s <a href="https://sites.gatech.edu/cfm/">Cardiovascular Fluid Mechanics Lab</a>, working under <a href="https://sites.gatech.edu/cfm/people/">René Mata</a> on coronary plaque radiomics.</p>
  <p>I was recently selected to join Georgia Tech&apos;s 2027 iGEM team, and I work on signal processing for prosthetic control with Project LIMBO.</p>
+ <p>Previously, I received an Honorable Mention in the 2025 USA Biology Olympiad (top 125 nationally).</p>
  <p>Outside of research, I enjoy filmmaking, Carnatic music, and soccer.</p></div></main>;
 }
