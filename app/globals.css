@@ -81,3 +81,6 @@ header{border-bottom:0}
 
 .project-video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border:1px solid var(--line)}
 .detail-media-inline{margin:24px 0 32px}
+
+.featured-entry{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.featured-entry .project-video,.featured-entry .media-placeholder{width:100%;max-width:none;aspect-ratio:16/9}
