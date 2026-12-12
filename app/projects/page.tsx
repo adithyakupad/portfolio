@@ -1,2 +1,3 @@
-import { permanentRedirect } from "next/navigation";
-export default function LegacyProjects() { permanentRedirect("/work"); }
+import type {Metadata} from "next";import Link from "next/link";import Image from "next/image";import {publicProjects} from "@/data/editorial";
+export const metadata:Metadata={title:"Projects"};
+export default function Projects(){return <main id="projects"><div className="intro"><h1>Projects</h1><p>Things I&apos;ve built and experiments I&apos;ve run.</p></div>{publicProjects.map(p=><article key={p.slug} className={"entry"+(p.media?"":" text-only")}><div><h2><Link href={"/projects/"+p.slug}>{p.title}</Link></h2>{p.meta&&<p className="meta">{p.meta}</p>}<p>{p.description}</p><div className="links">{p.github&&<a href={p.github}>GitHub ↗</a>}{p.demo&&<a href={p.demo}>Demo ↗</a>}</div></div>{p.media&&<Image src={p.media.src} alt={p.media.alt} width={600} height={400}/>}</article>)}</main>}

@@ -1,47 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Geist_Mono } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { SiteNav } from "@/components/SiteNav";
-import { ScrollReveals } from "@/components/ScrollReveals";
-import { FrostedLight } from "@/components/FrostedLight";
+import { Gloock } from "next/font/google";
+import Link from "next/link";
+import { EditorialNav } from "@/components/EditorialNav";
 import "./globals.css";
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-editorial",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-
-export const metadata: Metadata = {
-  title: {
-    default: "Adithya Upadhyayula — Biology × Machines",
-    template: "%s — Adithya Upadhyayula",
-  },
-  description:
-    "Medical robotics, biological computing, and the systems between. Adithya Upadhyayula at Georgia Tech.",
-  openGraph: {
-    title: "Adithya Upadhyayula — Biology × Machines",
-    description:
-      "Biomedical engineering at the interface of living systems and machines.",
-    type: "website",
-  },
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html lang="en" className={`${instrumentSerif.variable} ${geistMono.variable}`}>
-      <body suppressHydrationWarning>
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <SiteNav />
-        <ScrollReveals />
-        <FrostedLight />
-        <div id="main-content" tabIndex={-1}>{children}</div>
-        <Footer />
-      </body>
-    </html>
-  );
+const gloock = Gloock({subsets:["latin"],weight:"400",variable:"--font-gloock",display:"swap"});
+export const metadata: Metadata = {title:{default:"Adithya Upadhyayula",template:"%s | Adithya Upadhyayula"},description:"Biocomputing. Biomedical engineering at Georgia Tech."};
+export default function RootLayout({children}:{children:React.ReactNode}) {
+ return <html lang="en" className={gloock.variable} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:"try{if(localStorage.getItem('portfolio-theme')==='light')document.documentElement.dataset.theme='light'}catch{}"}}/></head><body><a className="skip" href="#main">Skip to content</a><div className="stripes" aria-hidden="true"><i/><i/><i/></div><div className="shell"><EditorialNav/><div id="main" tabIndex={-1}>{children}</div><footer><Link href="/">Adithya Upadhyayula</Link><a href="mailto:aupadhyayula6@gatech.edu">Contact</a></footer></div></body></html>;
 }

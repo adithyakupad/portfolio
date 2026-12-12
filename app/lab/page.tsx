@@ -1,2 +1,1 @@
-import { redirect } from "next/navigation";
-export default function LabPage() { redirect("/#projects"); }
+import {permanentRedirect} from "next/navigation";export default function Lab(){permanentRedirect("/projects")}

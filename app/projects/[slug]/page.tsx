@@ -1,10 +1,5 @@
-import { notFound, permanentRedirect } from "next/navigation";
-import { getProject, projects } from "@/data/projects";
-
-type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })); }
-export default async function LegacyProject({ params }: Props) {
-  const { slug } = await params;
-  if (!getProject(slug)) notFound();
-  permanentRedirect(`/work/${slug}`);
-}
+import type {Metadata} from "next";import Link from "next/link";import {notFound,permanentRedirect} from "next/navigation";import {publicProjects} from "@/data/editorial";import {getProject} from "@/data/projects";
+type Props={params:Promise<{slug:string}>};
+export function generateStaticParams(){return publicProjects.map(({slug})=>({slug}))}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug}=await params;return {title:publicProjects.find(p=>p.slug===slug)?.title??"Project"}}
+export default async function Project({params}:Props){const {slug}=await params;if(slug==="cardiovascular-research")permanentRedirect("/research");const p=publicProjects.find(x=>x.slug===slug);if(!p)notFound();const old=getProject(slug);return <main className="article"><Link className="back" href="/projects">← Projects</Link><h1>{p.title}</h1><p>{p.description}</p>{p.meta&&<p className="meta">{p.meta}</p>}<div className="links">{p.github&&<a href={p.github}>GitHub ↗</a>}{p.demo&&<a href={p.demo}>Demo ↗</a>}</div>{old?.contentSections?.map(s=><section key={s.id}><h2>{s.heading}</h2>{s.body&&<p>{s.body}</p>}{s.points&&<ul>{s.points.map(x=><li key={x}>{x}</li>)}</ul>}{s.note&&<p>{s.note}</p>}</section>)}</main>}

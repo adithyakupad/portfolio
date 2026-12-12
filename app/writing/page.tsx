@@ -1,0 +1,1 @@
+import type {Metadata} from "next";export const metadata:Metadata={title:"Writing"};export default function Writing(){return <main><h1>Writing</h1><p>Notes on papers, experiments, and ideas in biocomputing.</p></main>}

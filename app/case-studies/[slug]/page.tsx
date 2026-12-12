@@ -1,5 +1,1 @@
-import { redirect } from "next/navigation";
-import { notFound } from "next/navigation";
-import { getProject } from "@/data/projects";
-type Props = { params: Promise<{slug: string}> };
-export default async function LegacyCaseStudy({ params }: Props) { const {slug}=await params; if (!getProject(slug)) notFound(); redirect(`/work/${slug}`); }
+import {permanentRedirect} from "next/navigation";export default async function CaseStudy({params}:{params:Promise<{slug:string}>}){const {slug}=await params;permanentRedirect("/projects/"+slug)}

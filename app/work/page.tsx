@@ -1,4 +1,1 @@
-import type { Metadata } from "next";
-import { ProjectCorridor } from "@/components/ProjectCorridor";
-export const metadata: Metadata = { title: "Projects" };
-export default function WorkPage() { return <main className="standalone-section"><ProjectCorridor /></main>; }
+import {permanentRedirect} from "next/navigation";export default function Work(){permanentRedirect("/projects")}
