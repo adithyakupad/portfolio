@@ -188,3 +188,9 @@ body{transition:background-color .65s ease,color .65s ease}
 .theme-on i,.theme-off i{display:block;box-sizing:border-box}
 .theme-on i{height:12px;width:1.5px;background:currentColor;border-radius:1px}
 .theme-off i{height:11px;width:11px;border:1.5px solid currentColor;border-radius:50%}
+
+/* iOS 26 elongated capsule thumb, retaining I/O markings. */
+.theme-toggle{width:76px;height:32px;border-radius:999px}
+.theme-toggle .theme-thumb{width:40px;height:24px;border-radius:999px;left:3px;top:3px}
+.theme-toggle[aria-checked=true] .theme-thumb{transform:translateX(28px)}
+.theme-on{left:14px}.theme-off{right:10px}
