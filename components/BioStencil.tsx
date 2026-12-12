@@ -63,7 +63,8 @@ const cells=[
  {x:337,y:690,rx:70,ry:66}
 ];
 // Deterministic organic detail: irregular colony contours, internal nuclei, neurites.
-function noise(n:number){const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+function noise(n:number){let v=(n+1)>>>0;v=Math.imul(v^ (v>>>16),0x45d9f3b);v=Math.imul(v^(v>>>16),0x45d9f3b);return ((v^(v>>>16))>>>0)/4294967296}
+function coord(n:number){return n.toFixed(2)}
 function contour(x:number,y:number,rx:number,ry:number,seed:number,scale=1){
  return Array.from({length:73},(_,i)=>{const a=i/72*Math.PI*2;const k=scale*(1+.09*Math.sin(a*5+seed)+.05*Math.cos(a*9+seed*2)+.035*(noise(i+seed*91)-.5));return (i?"L":"M")+(x+rx*k*Math.cos(a)).toFixed(1)+" "+(y+ry*k*Math.sin(a)).toFixed(1)}).join(" ")+" Z";
 }
@@ -109,8 +110,8 @@ export function BioStencil(){
  {cells.map(({x,y,rx,ry},i)=><g key={i}>
   <path className="colony-body" d={contour(x,y,rx,ry,i+1)}/>
   {[.78,.55,.31].map((scale,j)=><path key={j} className="colony-contour" d={contour(x,y,rx,ry,i+1+j*3,scale)}/>)}
-  {Array.from({length:44},(_,j)=>{const a=noise(j+i*81)*Math.PI*2;const rr=Math.sqrt(noise(j+i*81+61));const cx=x+Math.cos(a)*rx*rr*.84;const cy=y+Math.sin(a)*ry*rr*.84;return <circle key={j} className="cell-grain" cx={cx} cy={cy} r={.7+noise(j+150)*2.1}/>})}
-  {Array.from({length:32},(_,j)=>{const a=j/32*Math.PI*2;const len=35+noise(j+i*47)*145;const ax=x+rx*.7*Math.cos(a),ay=y+ry*.7*Math.sin(a);const bx=x+(rx+len)*Math.cos(a+.08),by=y+(ry+len)*Math.sin(a+.08);return <path className="neurite" key={j} d={"M"+ax+" "+ay+" Q"+(ax+bx)/2+" "+(ay+by)/2+" "+bx+" "+by}/>})}
+  {Array.from({length:44},(_,j)=>{const a=noise(j+i*81)*Math.PI*2;const rr=Math.sqrt(noise(j+i*81+61));const cx=x+Math.cos(a)*rx*rr*.84;const cy=y+Math.sin(a)*ry*rr*.84;return <circle key={j} className="cell-grain" cx={coord(cx)} cy={coord(cy)} r={coord(.7+noise(j+150)*2.1)}/>})}
+  {Array.from({length:32},(_,j)=>{const a=j/32*Math.PI*2;const len=35+noise(j+i*47)*145;const ax=x+rx*.7*Math.cos(a),ay=y+ry*.7*Math.sin(a);const bx=x+(rx+len)*Math.cos(a+.08),by=y+(ry+len)*Math.sin(a+.08);return <path className="neurite" key={j} d={"M"+coord(ax)+" "+coord(ay)+" Q"+coord((ax+bx)/2)+" "+coord((ay+by)/2)+" "+coord(bx)+" "+coord(by)}/>})}
  </g>)}
  </g>
  <g className="electrode-array">{traces.map((points,i)=>{const [x,y]=points[points.length-1];return <g data-electrode="" key={i}><path className="trace" d={route(points)} fill="none"/><circle className="electrode-pad" cx={x} cy={y} r="6"/><circle className="spark" cx={x} cy={y} r="3" opacity="0"/><circle className="terminal-flash" cx={x} cy={y} r="7" opacity="0"/></g>})}</g>
