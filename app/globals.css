@@ -115,3 +115,5 @@ header{border-bottom:0}
 .project-youtube{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:0;box-shadow:none;background:#000}
 
 .project-entry.project-no-media{grid-template-columns:minmax(0,1fr)}
+
+.writing-index .entry{padding:24px 0}.writing-index .meta{margin-bottom:0}.writing-article{max-width:800px}.writing-article h1{font-size:clamp(34px,4vw,52px);margin-bottom:18px}.writing-article>.meta{margin-bottom:30px}.writing-article p{color:var(--fg)}.writing-article ul{margin:0 0 22px}.writing-article a:not(.back){color:var(--accent);text-decoration:underline;text-underline-offset:4px}.writing-article .writing-origin{margin-top:36px;color:var(--muted)}.more-writing{border-top:1px solid var(--line);padding-top:24px}.more-writing h2{font-size:26px}
