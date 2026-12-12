@@ -155,3 +155,30 @@ header{border-bottom:0}
 :root:not([data-theme=light]) .bio-stencil .colony-contour,
 :root:not([data-theme=light]) .bio-stencil .neurite{stroke:#888;fill:none}
 :root:not([data-theme=light]) .bio-stencil .cell-grain{fill:#888}
+
+/* Clearer editorial navigation and labelled dark-mode switch. */
+header{padding:30px 0;gap:20px}
+header .wordmark{font-size:25px;font-weight:600;line-height:1.2}
+header nav{font-size:23px;gap:25px;font-weight:500}
+header nav a{display:inline-flex;align-items:center;min-height:40px;transition:color .25s ease}
+header nav a:hover{color:var(--accent)}
+.theme-toggle{width:76px;height:32px;padding:3px;background:#eeebe5;border-color:#c5c1bb;position:relative;isolation:isolate}
+.theme-toggle[aria-checked=true]{background:#b51630;border-color:#b51630}
+.theme-toggle .theme-thumb{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;z-index:2;transform:translateX(0);box-shadow:0 1px 4px #0005}
+.theme-toggle[aria-checked=true] .theme-thumb{transform:translateX(44px)}
+.theme-on,.theme-off{position:absolute;top:50%;transform:translateY(-50%);font:600 10px/1 Arial,sans-serif;transition:opacity .25s ease}
+.theme-on{left:9px;color:#fff;opacity:0}
+.theme-off{right:9px;color:#555;opacity:1}
+.theme-toggle[aria-checked=true] .theme-on{opacity:1}
+.theme-toggle[aria-checked=true] .theme-off{opacity:0}
+html{transition:background-color .65s ease}
+body{transition:background-color .65s ease,color .65s ease}
+.bio-stencil .trace,.bio-stencil .electrode-pad,.bio-stencil .colony-body,.bio-stencil .colony-contour,.bio-stencil .cell-grain,.bio-stencil .neurite{transition:stroke .65s ease,fill .65s ease,opacity .65s ease}
+.bio-stencil .colony-active .colony-body{stroke:var(--accent);fill:none;opacity:.42}
+.bio-stencil .colony-active .colony-contour,.bio-stencil .colony-active .neurite{stroke:var(--accent);opacity:.35}
+.bio-stencil .colony-active .cell-grain{fill:var(--accent);opacity:.55}
+:root:not([data-theme=light]) .bio-stencil .colony-active .colony-body{stroke:var(--accent);opacity:.42}
+:root:not([data-theme=light]) .bio-stencil .colony-active .colony-contour,:root:not([data-theme=light]) .bio-stencil .colony-active .neurite{stroke:var(--accent);opacity:.35}
+:root:not([data-theme=light]) .bio-stencil .colony-active .cell-grain{fill:var(--accent);opacity:.55}
+@media(max-width:760px){header{padding:20px 0;gap:12px}header .wordmark{font-size:23px}header nav{font-size:20px;gap:14px}header nav a{min-height:36px}}
+@media(prefers-reduced-motion:reduce){html,body,.theme-toggle,.theme-toggle .theme-thumb,.theme-on,.theme-off,.bio-stencil *{transition:none!important}}

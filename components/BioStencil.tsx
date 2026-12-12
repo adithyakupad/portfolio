@@ -79,11 +79,15 @@ export function BioStencil(){
   const sparks=groups.map(g=>g.querySelector<SVGCircleElement>(".spark")!);
   const terminals=groups.map(g=>g.querySelector<SVGCircleElement>(".terminal-flash")!);
   const lengths=paths.map(p=>p.getTotalLength());
+  const colonies=Array.from(svg.querySelectorAll<SVGGElement>(".organic-colonies > g"));
+  let nextColony=0;let activeColony:SVGGElement|undefined;let colonyEnd=0;
   type Pulse={index:number;start:number;duration:number};
   let pulses:Pulse[]=[];let frame=0;let next=0;
-  function reset(){cancelAnimationFrame(frame);pulses=[];sparks.forEach(s=>s.setAttribute("opacity","0"));terminals.forEach(s=>s.setAttribute("opacity","0"))}
+  function reset(){cancelAnimationFrame(frame);activeColony?.classList.remove("colony-active");activeColony=undefined;pulses=[];sparks.forEach(s=>s.setAttribute("opacity","0"));terminals.forEach(s=>s.setAttribute("opacity","0"))}
   function tick(now:number){
    if(document.hidden||motion.matches)return;
+   if(activeColony&&now>=colonyEnd){activeColony.classList.remove("colony-active");activeColony=undefined}
+   if(now>=nextColony&&colonies.length){activeColony=colonies[Math.floor(Math.random()*colonies.length)];activeColony.classList.add("colony-active");colonyEnd=now+2200;nextColony=now+25000+Math.random()*35000}
    if(now>=next){
     const available=groups.map((_,i)=>i).filter(i=>!pulses.some(p=>p.index===i));
     for(let j=0;j<3&&available.length;j++){
@@ -101,7 +105,7 @@ export function BioStencil(){
    });
    frame=requestAnimationFrame(tick);
   }
-  function restart(){reset();next=0;if(!document.hidden&&!motion.matches)frame=requestAnimationFrame(tick)}
+  function restart(){reset();next=0;nextColony=performance.now()+18000+Math.random()*20000;if(!document.hidden&&!motion.matches)frame=requestAnimationFrame(tick)}
   motion.addEventListener("change",restart);document.addEventListener("visibilitychange",restart);restart();
   return()=>{reset();motion.removeEventListener("change",restart);document.removeEventListener("visibilitychange",restart)};
  },[]);
