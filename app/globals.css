@@ -36,20 +36,28 @@ nav{font-size:19px}
 @media(max-width:760px){body{font-size:19px}nav{font-size:17px}.wordmark{font-size:19px}}
 
 /* CL1-inspired ambient electrode stencil. Pure OLED black remains the canvas. */
-:root{--stencil-ink:#9b9b9b;--stencil-base-opacity:.075;--stencil-pulse-opacity:.22;--stencil-cell-opacity:.035}
-:root[data-theme=light]{--stencil-ink:#b51630;--stencil-base-opacity:.085;--stencil-pulse-opacity:.22;--stencil-cell-opacity:.045}
+:root{--stencil-ink:#9b9b9b;--stencil-base-opacity:.26;--stencil-pulse-opacity:.48;--stencil-cell-opacity:.13}
+:root[data-theme=light]{--stencil-ink:#b51630;--stencil-base-opacity:.20;--stencil-pulse-opacity:.42;--stencil-cell-opacity:.10}
 .bio-stencil{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:var(--stencil-ink)}
 .bio-stencil svg{display:block;width:100%;height:100%;overflow:hidden}
-.bio-stencil path,.bio-stencil circle{vector-effect:non-scaling-stroke;stroke:currentColor;stroke-width:.65px;stroke-linecap:round;stroke-linejoin:round}
+.bio-stencil path,.bio-stencil circle{vector-effect:non-scaling-stroke;stroke:currentColor;stroke-width:1.05px;stroke-linecap:round;stroke-linejoin:round}
 .electrode-base{opacity:var(--stencil-base-opacity)}
 .stencil-cells{opacity:var(--stencil-cell-opacity)}
 .electrode-pulse{opacity:0}
-.electrode-pulse path{stroke-width:.85px}
+.electrode-pulse path{stroke-width:1.35px}
 .electrode-pulse circle{fill:currentColor}
-.bio-stencil [data-electrode]{opacity:.85}
+.bio-stencil [data-electrode]{opacity:1}
 .bio-stencil .electrode-pulse path,.bio-stencil .electrode-pulse circle{opacity:var(--stencil-pulse-opacity)}
 .shell{position:relative;z-index:1}
 .stripes{z-index:2}
 .skip{z-index:3}
-@media(max-width:760px){.bio-stencil{opacity:.65}}
+@media(max-width:760px){.bio-stencil{opacity:.85}}
 @media(prefers-reduced-motion:reduce){.electrode-pulse{display:none}}
+
+/* Three equal-width stripes, matching the reference's approximately 14:8 width-to-gap ratio. */
+:root{--stripe-width:24px;--stripe-gap:14px;--stripe-inset:24px;--stripe-reserve:calc(3 * var(--stripe-width) + 2 * var(--stripe-gap) + var(--stripe-inset) + 24px)}
+.stripes{right:var(--stripe-inset);gap:var(--stripe-gap)}
+.stripes i{width:var(--stripe-width);flex:none}
+.shell{width:min(1200px,calc(100% - var(--stripe-reserve)));max-width:none;margin-left:auto;margin-right:max(var(--stripe-reserve),calc((100% - 1200px) / 2));padding:0 28px}
+@media(max-width:1000px){:root{--stripe-width:18px;--stripe-gap:10px;--stripe-inset:14px}.shell{padding:0 24px}}
+@media(max-width:760px){:root{--stripe-width:9px;--stripe-gap:5px;--stripe-inset:7px;--stripe-reserve:calc(3 * var(--stripe-width) + 2 * var(--stripe-gap) + var(--stripe-inset) + 12px)}.shell{padding:0 16px}}
