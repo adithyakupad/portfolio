@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0B121B"/>
-  <text x="7" y="43" fill="#F4F5F1" font-family="Helvetica Neue,Arial,sans-serif" font-size="36" font-weight="700" letter-spacing="-5">Au</text>
-  <circle cx="46" cy="17" r="3.3" fill="#D8AE75"/>
-  <circle cx="53" cy="24" r="2.2" fill="#D8AE75"/>
-  <circle cx="56" cy="32" r="1.35" fill="#D8AE75"/>
+<title>Biocomputing: brain and microchip</title>
+<rect width="64" height="64" rx="11" fill="#000"/>
+<g fill="none" stroke="#e74754" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 12C24 6 16 11 16 17C8 18 7 26 11 30C5 37 10 45 17 45C18 53 25 56 30 50Z"/>
+<path d="M16 17c0 6 5 8 9 7m-14 6c5-2 10 1 10 6m-4 9c2-5 7-6 13-5m-5-16c-2 6 0 9 5 11"/>
+<path d="M35 12h11a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H35Z"/>
+<path d="M35 21h8v9h7m-15 12h8v-5h7M40 12V6m7 7V6m3 13h8m-8 9h8m-8 9h8m-8 9h8M40 52v6m7-6v6"/>
+</g><g fill="#f5f2ec"><circle cx="43" cy="21" r="1.8"/><circle cx="43" cy="42" r="1.8"/></g>
 </svg>
