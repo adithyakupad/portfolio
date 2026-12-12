@@ -138,3 +138,14 @@ header{border-bottom:0}
 @keyframes poke-return{0%,40%{opacity:1;transform:none}100%{opacity:0;transform:translate(-35px,12px) scale(.3)}}
 .poke-status{min-height:15px;font-size:10px}
 @media(max-width:760px){.portrait-column{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.poke-switch{margin:0;max-width:220px}}
+
+/* Dark mode: unfilled scarlet stencil on a true black canvas. */
+:root:not([data-theme=light]){--bg:#000;--stencil-base-opacity:.16;--stencil-pulse-opacity:.36;--stencil-cell-opacity:.05;background-color:#000}
+:root:not([data-theme=light]) body{background:#000}
+:root:not([data-theme=light]) .bio-stencil{background:transparent}
+:root:not([data-theme=light]) .bio-stencil .colony-body{fill:none;opacity:.07}
+:root:not([data-theme=light]) .bio-stencil .trace{opacity:.18}
+:root:not([data-theme=light]) .bio-stencil .electrode-pad{opacity:.18}
+:root:not([data-theme=light]) .bio-stencil .colony-contour{opacity:.08}
+:root:not([data-theme=light]) .bio-stencil .cell-grain{opacity:.08}
+:root:not([data-theme=light]) .bio-stencil .neurite{opacity:.08}
