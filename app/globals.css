@@ -61,3 +61,16 @@ nav{font-size:19px}
 .shell{width:min(1200px,calc(100% - var(--stripe-reserve)));max-width:none;margin-left:auto;margin-right:max(var(--stripe-reserve),calc((100% - 1200px) / 2));padding:0 28px}
 @media(max-width:1000px){:root{--stripe-width:18px;--stripe-gap:10px;--stripe-inset:14px}.shell{padding:0 24px}}
 @media(max-width:760px){:root{--stripe-width:9px;--stripe-gap:5px;--stripe-inset:7px;--stripe-reserve:calc(3 * var(--stripe-width) + 2 * var(--stripe-gap) + var(--stripe-inset) + 12px)}.shell{padding:0 16px}}
+
+/* Micrograph-derived electrode geometry and organic cell colonies. */
+header{border-bottom:0}
+.bio h1{margin-bottom:20px}
+.bio-stencil .trace{stroke:var(--stencil-ink);stroke-width:1px;opacity:.22}
+.bio-stencil .electrode-pad{fill:var(--stencil-ink);stroke:none;opacity:.25}
+.bio-stencil .colony-body{fill:var(--stencil-ink);stroke:var(--stencil-ink);opacity:.045}
+.bio-stencil .colony-contour{fill:none;stroke:var(--stencil-ink);opacity:.10;stroke-width:.6px}
+.bio-stencil .cell-grain{fill:var(--stencil-ink);stroke:none;opacity:.14}
+.bio-stencil .neurite{fill:none;stroke:var(--stencil-ink);stroke-width:.45px;opacity:.11}
+.bio-stencil .spark,.bio-stencil .terminal-flash{fill:#e62943;stroke:none}
+:root[data-theme=light] .bio-stencil .spark,:root[data-theme=light] .bio-stencil .terminal-flash{fill:#b51630}
+@media(prefers-reduced-motion:reduce){.bio-stencil .spark,.bio-stencil .terminal-flash{display:none}}
