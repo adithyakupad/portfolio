@@ -117,3 +117,24 @@ header{border-bottom:0}
 .project-entry.project-no-media{grid-template-columns:minmax(0,1fr)}
 
 .writing-index .entry{padding:24px 0}.writing-index .meta{margin-bottom:0}.writing-article{max-width:800px}.writing-article h1{font-size:clamp(34px,4vw,52px);margin-bottom:18px}.writing-article>.meta{margin-bottom:30px}.writing-article p{color:var(--fg)}.writing-article ul{margin:0 0 22px}.writing-article a:not(.back){color:var(--accent);text-decoration:underline;text-underline-offset:4px}.writing-article .writing-origin{margin-top:36px;color:var(--muted)}.more-writing{border-top:1px solid var(--line);padding-top:24px}.more-writing h2{font-size:26px}
+
+.portrait-column{min-width:0}
+.poke-switch{margin:26px auto 0;width:100%;max-width:245px;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);text-align:center}
+.poke-label{font-size:10px;letter-spacing:.06em;opacity:.72}
+.poke-stage{height:110px;position:relative;display:grid;grid-template-columns:58px 66px 69px;align-items:center;justify-content:center;gap:4px}
+.poke-ligand{font:inherit;padding:4px;min-width:58px;transition:transform .25s ease;color:var(--muted);z-index:1}
+.poke-ligand pre{margin:0;font:inherit;text-align:left;white-space:pre}
+.poke-ligand span{display:block;margin-top:4px}
+.poke-ligand:hover:not(:disabled){color:var(--accent);transform:translateY(-3px)}
+.poke-ligand:disabled{cursor:default}
+.poke-ball{width:66px;height:66px;overflow:visible}
+.poke-lid{transform-origin:13px 40px;transition:transform .35s ease}
+.poke-switch[data-phase="open"] .poke-lid,.poke-switch[data-phase="binding-close"] .poke-lid{transform:rotate(-50deg)}
+.poke-switch[data-phase^="binding"] .poke-ligand{animation:poke-bind .85s ease both;color:var(--accent)}
+@keyframes poke-bind{0%,100%{transform:translateX(0)}45%,65%{transform:translateX(25px)}}
+.poke-chimchar{width:69px;height:87px;background-image:url('/images/chimchar-frames.svg');background-size:207px 87px;background-repeat:no-repeat;image-rendering:pixelated;animation:poke-emerge .4s ease-out both}
+@keyframes poke-emerge{from{opacity:0;transform:translate(-35px,12px) scale(.5)}50%{transform:translate(-10px,-13px)}to{opacity:1;transform:translate(0,0) scale(1)}}
+.poke-switch[data-phase="binding-close"] .poke-chimchar{animation:poke-return .85s ease-in both}
+@keyframes poke-return{0%,40%{opacity:1;transform:none}100%{opacity:0;transform:translate(-35px,12px) scale(.3)}}
+.poke-status{min-height:15px;font-size:10px}
+@media(max-width:760px){.portrait-column{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.poke-switch{margin:0;max-width:220px}}
