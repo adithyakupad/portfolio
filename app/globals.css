@@ -113,3 +113,5 @@ header{border-bottom:0}
 .project-video,.media-placeholder,.project-entry img,.detail-media-inline img{border:0;box-shadow:none;border-radius:0}
 
 .project-youtube{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:0;box-shadow:none;background:#000}
+
+.project-entry.project-no-media{grid-template-columns:minmax(0,1fr)}

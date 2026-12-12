@@ -19,7 +19,7 @@ export default async function Project({params}:Props){
  {study&&<p className="meta">{study.context}</p>}
  <p className="case-lead">{study?.summary??p.description}</p>
  <div className="links">{p.github&&<a href={p.github}>GitHub ↗</a>}{p.demo&&<a href={p.demo}>Demo ↗</a>}</div>
- <div className="detail-media-inline"><EditorialMedia project={p}/></div>
+ {!p.hideMedia&&<div className="detail-media-inline"><EditorialMedia project={p}/></div>}
  {study?.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2>{s.paragraphs.map((paragraph,i)=><p key={i}>{paragraph}</p>)}{s.metrics&&<dl className="case-metrics">{s.metrics.map(m=><div key={m.label}><dt>{m.label}</dt><dd>{m.value}</dd></div>)}</dl>}</section>)}
  {study?.sources&&study.sources.length>0&&<section><h2>Technical references</h2><ul className="case-references">{study.sources.map(s=><li key={s.href}><a href={s.href}>{s.label} ↗</a></li>)}</ul></section>}
  </main>;
