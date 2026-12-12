@@ -149,3 +149,9 @@ header{border-bottom:0}
 :root:not([data-theme=light]) .bio-stencil .colony-contour{opacity:.08}
 :root:not([data-theme=light]) .bio-stencil .cell-grain{opacity:.08}
 :root:not([data-theme=light]) .bio-stencil .neurite{opacity:.08}
+
+/* Neutral biological texture; only circuitry retains scarlet. */
+:root:not([data-theme=light]) .bio-stencil .colony-body,
+:root:not([data-theme=light]) .bio-stencil .colony-contour,
+:root:not([data-theme=light]) .bio-stencil .neurite{stroke:#888;fill:none}
+:root:not([data-theme=light]) .bio-stencil .cell-grain{fill:#888}
