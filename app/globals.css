@@ -78,3 +78,6 @@ header{border-bottom:0}
 .bio-achievements{list-style:disc;padding-left:1.2em;margin:0 0 20px;color:var(--fg)}
 .bio-achievements li{padding-left:.2em;margin-bottom:8px}
 .bio-achievements li::marker{color:var(--accent)}
+
+.project-video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border:1px solid var(--line)}
+.detail-media-inline{margin:24px 0 32px}
