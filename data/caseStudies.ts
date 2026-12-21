@@ -99,9 +99,43 @@ export const caseStudies:Record<string,Study>={
         ]
       },
       {
+        "heading": "E003: Preparing to test biological breadth",
+        "paragraphs": [
+          "Building on the distinction between learning and selecting transferable models, I began investigating biological breadth: whether more diverse biological systems improve transfer when the total number of supervised observations is held fixed.",
+          "I prepared an expanded dataset of 1,280 experimentally measured variants across 16 biological groups and 20 protein constructs, with 270 structural features per variant. All 437 checks for biological overlap between training, validation and test partitions passed. Repeating feature extraction for 192 variants produced bit-for-bit identical results.",
+          "This stage established the dataset and reproducibility checks required to distinguish improvements in predictive transfer from improvements in validation-based model selection. No new predictive models were trained at this stage; the dataset-preparation results do not establish a generalization benefit."
+        ],
+        "metrics": [
+          {
+            "label": "Biological groups",
+            "value": "16"
+          },
+          {
+            "label": "Protein constructs",
+            "value": "20"
+          },
+          {
+            "label": "Experimentally measured variants",
+            "value": "1,280"
+          },
+          {
+            "label": "Structural features per variant",
+            "value": "270"
+          },
+          {
+            "label": "Biological overlap checks passed",
+            "value": "437 / 437"
+          },
+          {
+            "label": "Variants with bit-for-bit feature reproduction",
+            "value": "192"
+          }
+        ]
+      },
+      {
         "heading": "Research direction",
         "paragraphs": [
-          "ProteinMod is now an experimental platform for my work on biological generalization, scaling and model identifiability. I want to distinguish collecting more measurements from existing biological systems from expanding the number of distinct systems represented in training and validation.",
+          "ProteinMod is now an experimental platform for my work on biological generalization, scaling and model identifiability. With the expanded dataset prepared, I want to distinguish collecting more measurements from existing biological systems from expanding the number of distinct systems represented in training and validation.",
           "For example, with a budget of 4,000 protein mutation measurements, would allocating 1,000 measurements to each of four protein families or 100 measurements to each of 40 families improve transfer more? I am interested in how these choices affect both prediction and model selection, and whether similar tradeoffs arise when scaling neural decoding data across subjects. These are research questions, not findings from the experiments above."
         ]
       }
@@ -134,6 +168,10 @@ export const caseStudies:Record<string,Study>={
       {
         "label": "E002A and E002A-D1 · Measurement depth and model selection",
         "href": "/writing/does-scaling-improve-biological-generalization-or-model-selection"
+      },
+      {
+        "label": "E003 · Biological breadth dataset preparation",
+        "href": "/writing/what-biological-data-do-we-need"
       }
     ]
   },
