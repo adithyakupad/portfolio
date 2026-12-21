@@ -3,7 +3,7 @@ type Study={context:string;summary:string;sections:Section[];sources?:{label:str
 export const caseStudies:Record<string,Study>={
   "proteinmod": {
     "context": "Independent research · Computational biology",
-    "summary": "I developed ProteinMod to study protein mutation-effect prediction and the factors that determine whether a model transfers to unfamiliar proteins and families.",
+    "summary": "I developed ProteinMod to investigate protein mutation-effect prediction, with a particular focus on why biological models fail to generalize to unseen protein families, and how representation, model expressivity, measurement depth and model selection affect transfer.",
     "sections": [
       {
         "heading": "Representation and modeling",
@@ -13,7 +13,7 @@ export const caseStudies:Record<string,Study>={
         ]
       },
       {
-        "heading": "Results",
+        "heading": "Initial results: representation and generalization",
         "paragraphs": [
           "Across eight domains, four Pfam families and 768 measured variants in the M12 stability-effect ranking benchmark, structural ridge achieved the strongest held-out-family correlation among the four models shown below. Frozen embeddings remained competitive with graph networks and attention-based models.",
           "In a separate controlled development cohort, unscaled ESM ridge reached 0.3449 versus 0.2044 for scaled ESM ridge. The M19 expanded validation-selected ridge search reached 0.1471. These experiments shifted my attention from architectural complexity toward representation geometry, supervision and evaluation design."
@@ -38,9 +38,71 @@ export const caseStudies:Record<string,Study>={
         ]
       },
       {
+        "heading": "E001: Does nonlinearity improve family-held-out generalization?",
+        "paragraphs": [
+          "After finding that increasingly complex protein architectures did not reliably outperform simple linear baselines, I wanted to test whether limited prediction-head expressivity was the bottleneck. I compared linear ridge, RBF kernel ridge, XGBoost and multilayer perceptrons across matched representations and preprocessing conditions.",
+          "Across 6,912 model fits, only one of the 12 primary comparisons passed my predefined improvement criteria. With standardized structural features, RBF kernel ridge improved held-out-family Spearman correlation by 0.0845 over linear ridge, with improvement across all four held-out families.",
+          "Nonlinearity helped in this specific configuration, but it was not a general solution to the transfer problem. Some MLP comparisons also remained inconclusive because of optimization difficulties."
+        ],
+        "metrics": [
+          {
+            "label": "Linear ridge · standardized structural features",
+            "value": "ρ = 0.2949"
+          },
+          {
+            "label": "RBF kernel ridge · standardized structural features",
+            "value": "ρ = 0.3794"
+          },
+          {
+            "label": "Nonlinear advantage",
+            "value": "+0.0845"
+          }
+        ]
+      },
+      {
+        "heading": "E002A: Scaling supervised measurement depth",
+        "paragraphs": [
+          "I next investigated whether the nonlinear advantage increased with more supervised mutation-effect measurements. The experiment evaluated 15,744 candidate fits (14,976 new fits and 768 reused candidates). The primary comparison used standardized structural features and measured the performance of validation-selected linear ridge and RBF kernel ridge models on held-out families as the training budget increased from 28 to 256 measurements.",
+          "Over that range, the selected nonlinear model improved more than the selected linear model. The difference in their gains was +0.0997 in Spearman correlation, meeting all predefined experimental criteria. However, fixing the hyperparameters reversed the direction of the scaling effect, suggesting that validation-based model selection was an important part of the result."
+        ],
+        "metrics": [
+          {
+            "label": "Linear ridge · Δρ, 28 to 256 measurements",
+            "value": "+0.0585"
+          },
+          {
+            "label": "RBF kernel ridge · Δρ, 28 to 256 measurements",
+            "value": "+0.1582"
+          },
+          {
+            "label": "Growth in nonlinear advantage · validation-selected",
+            "value": "+0.0997"
+          }
+        ]
+      },
+      {
+        "heading": "E002A-D1: Separating prediction from model selection",
+        "paragraphs": [
+          "To understand the reversal, I reanalyzed the existing predictions and compared validation-selected models with the best retrospective test-performing candidate for each head and training budget. This retrospective oracle is a diagnostic bound within the evaluated grid, not a model-selection method available before observing held-out test outcomes.",
+          "The best linear candidates actually improved more than the best nonlinear candidates. The apparent nonlinear scaling advantage in the validation-selected results came from changes in how effectively validation identified candidates that would transfer, rather than disproportionately improving the best nonlinear candidates.",
+          "This distinction is important for biological AI: learning models capable of transferring to an unseen biological system and reliably identifying which model will transfer are not necessarily the same problem. The findings are preliminary and come from a small development cohort of four protein families."
+        ],
+        "metrics": [
+          {
+            "label": "Retrospective best linear ridge · Δρ",
+            "value": "+0.1836"
+          },
+          {
+            "label": "Retrospective best RBF kernel ridge · Δρ",
+            "value": "+0.1129"
+          }
+        ]
+      },
+      {
         "heading": "Research direction",
         "paragraphs": [
-          "ProteinMod is now the experimental platform for my work on biological AI generalization and identifiability. I am particularly interested in separating the effects of representation, model capacity and available biological measurements."
+          "ProteinMod is now an experimental platform for my work on biological generalization, scaling and model identifiability. I want to distinguish collecting more measurements from existing biological systems from expanding the number of distinct systems represented in training and validation.",
+          "For example, with a budget of 4,000 protein mutation measurements, would allocating 1,000 measurements to each of four protein families or 100 measurements to each of 40 families improve transfer more? I am interested in how these choices affect both prediction and model selection, and whether similar tradeoffs arise when scaling neural decoding data across subjects. These are research questions, not findings from the experiments above."
         ]
       }
     ],
@@ -64,6 +126,14 @@ export const caseStudies:Record<string,Study>={
       {
         "label": "M19 experiments",
         "href": "https://github.com/adithyakupad/proteinmod/blob/main/benchmarks/m19/REPORT.md"
+      },
+      {
+        "label": "E001 · Nonlinearity and family-held-out generalization",
+        "href": "/writing/does-nonlinearity-improve-protein-generalization"
+      },
+      {
+        "label": "E002A and E002A-D1 · Measurement depth and model selection",
+        "href": "/writing/does-scaling-improve-biological-generalization-or-model-selection"
       }
     ]
   },
@@ -161,8 +231,7 @@ export const caseStudies:Record<string,Study>={
       {
         "heading": "What I learned",
         "paragraphs": [
-          "The difficult part was not simply detecting people, but deciding when a warning was justified. This project showed me the value of interpretable physics-based models when training data are scarce, of well-defined interfaces between prediction and hardware, and of recording reproducible test cases rather than relying entirely on live demonstrations.",
-          "INSTINCT was a hackathon prototype, not a clinically validated safety device."
+          "The difficult part was not simply detecting people, but deciding when a warning was justified. This project showed me the value of interpretable physics-based models when training data are scarce, of well-defined interfaces between prediction and hardware, and of recording reproducible test cases rather than relying entirely on live demonstrations."
         ]
       }
     ],
