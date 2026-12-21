@@ -126,27 +126,58 @@ export const caseStudies:Record<string,Study>={
     ]
   },
   "instinct": {
-    "context": "HackGT 2026 · Collaborative engineering",
-    "summary": "Aadhav and I built INSTINCT, a wearable system that converts information about approaching objects and people into directional tactile cues so emergency responders can keep their attention on patient care.",
+    "context": "HackGT 13 · September 2026 · Collaborative engineering",
+    "summary": "I built INSTINCT with Aadhav Thaniga to give EMTs an extra sense when their attention is occupied by patient care: a rear-facing computer vision wearable that predicts approaching physical conflicts and communicates them through directional haptics.",
     "sections": [
       {
-        "heading": "The system",
+        "heading": "Inspiration",
         "paragraphs": [
-          "Our prototype combines a live camera feed, YOLO person detection, tracking, a physics-based state estimator and a task-aware attention policy. The estimator uses changes in apparent size and bearing to estimate approach and time to contact. The attention policy weighs physical risk against interruption cost before selecting a left, right or neutral cue."
+          "Violence against emergency medical personnel is a serious occupational hazard. A survey of 490 EMS responders cited by the U.S. Fire Administration found that 61% had experienced assault at work. Our experiences in clinical settings helped motivate us to build something that could protect a responder without pulling their eyes away from the patient.",
+          "When an EMT is focused on a patient, relying on instinct alone may not be enough. We wanted to augment that instinct with a lightweight wearable that monitors the space behind them, anticipates potential physical interference and provides a directional tactile warning."
+        ]
+      },
+      {
+        "heading": "How we built it",
+        "paragraphs": [
+          "Our pipeline went from a rear-facing camera to YOLO person detection, ByteTrack multi-object tracking, a physics-based world model, a task-aware attention policy and finally directional haptics.",
+          "Rather than train another model with limited data and compute, we chose an interpretable predictive estimator. Aadhav developed the world model using the apparent growth of a person's bounding box over a half-second interval. Writing h for bounding-box height, we estimate the looming rate r = d(ln h)/dt, then time to contact as τ = max(0, 1/r − (t − t̄)), where t̄ is the mean timestamp of the fitting window. Looming alone cannot distinguish a collision from a close pass. Using estimated depth Z, bearing θ and bearing rate θ̇, the model estimates lateral miss distance as m = Zθ̇τ/cos²θ.",
+          "The policy combines evidence of an approach, its urgency and the predicted physical conflict into a bounded risk score. It compares that risk with the interruption cost of the responder's current task; CPR has the highest cost. The model predicts physical interference, not aggression or intent."
         ]
       },
       {
         "heading": "My contribution",
         "paragraphs": [
-          "I owned the hardware and haptic integration lane: ESP32 firmware, the serial communication interface, actuator mapping and manual task-state controls. The host bridge maintains a recurring command stream and uses a READY handshake; the firmware drives directional vibration cues. I also worked on the portable camera and network setup, including Raspberry Pi camera feeds, a private wireless network and wearable hardware integration.",
-          "For the next iteration, my assigned research lane was front-camera task and attention recognition, estimating interruption cost from the responder's activity rather than relying on a manual task selector."
+          "I implemented the initial camera acquisition, YOLO detection and ByteTrack tracking components and owned the hardware and haptics integration. I worked on ESP32 firmware, directional actuator control, the host-to-device serial bridge, the READY handshake and manual task-state selection for assessment and CPR. I helped integrate and test the perception-to-haptics loop, including a bench setup with two independently addressable I²C vibration actuators on one ESP32.",
+          "My wearable hardware responsibilities included soldering, strain relief and jacket mounting. For a subsequent iteration, my research focus was to replace manual task selection with front-facing activity recognition, allowing the system to estimate interruption cost from what the responder was doing. That capability was not part of the completed demonstration."
         ]
       },
       {
-        "heading": "Demonstration",
+        "heading": "Challenges and demonstration",
         "paragraphs": [
-          "We verified the live camera-to-haptic pipeline, including persistent tracking, approach-triggered tactile feedback and manual assessment/CPR task selection. On the bench, a single ESP32 controlled two I2C Modulino Vibro actuators with distinct left and right addresses. The working camera-to-actuator demonstration was the core result of the project."
+          "Monocular depth estimation remained a limitation: when a person's feet leave the camera frame, apparent width becomes an unreliable proxy for distance, and arm motion can produce false approach evidence. We documented these failure cases.",
+          "We verified the live camera-to-actuator pipeline on the bench, including tracking, approach-triggered vibration and manual task selection. After the wearable haptics failed late in the hackathon, we switched to three phones for the final demonstration: one rear camera and two directional vibration outputs. Because the prediction pipeline emitted a simple LEFT, RIGHT or NONE command, we could change the output hardware without rewriting the estimator. Campus networking was another obstacle, addressed by configuring the Raspberry Pi as an access point."
         ]
+      },
+      {
+        "heading": "What I learned",
+        "paragraphs": [
+          "The difficult part was not simply detecting people, but deciding when a warning was justified. This project showed me the value of interpretable physics-based models when training data are scarce, of well-defined interfaces between prediction and hardware, and of recording reproducible test cases rather than relying entirely on live demonstrations.",
+          "INSTINCT was a hackathon prototype, not a clinically validated safety device."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "HackGT 13 submission · Devpost",
+        "href": "https://devpost.com/software/instinct-ycja5v"
+      },
+      {
+        "label": "Project demonstration",
+        "href": "https://youtu.be/ppUjg5_QX-s"
+      },
+      {
+        "label": "U.S. Fire Administration · Mitigation of Occupational Violence to Firefighters and EMS Responders",
+        "href": "https://www.usfa.fema.gov/downloads/pdf/publications/mitigation_of_occupational_violence.pdf"
       }
     ]
   },
