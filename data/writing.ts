@@ -6,12 +6,15 @@ export const posts:Post[]=[
   "category": "Experiment",
   "date": "Dec 20, 2026",
   "source": "https://x.com/AdithyaUpad/status/2134868036569923705",
-  "intro": "My previous ProteinMod experiments investigated measurement depth: how collecting more supervised observations affects generalization to unseen protein families. Now I want to investigate biological breadth.",
+  "intro": "Day 33/365 of learning neuroprosthetics.",
   "sections": [
     {
       "paragraphs": [
-        "At a fixed training budget, does exposing a model to a more diverse set of biological systems improve its ability to generalize beyond the systems it has already seen?",
-        "To establish a foundation for testing this question, I prepared a larger structural-feature dataset:"
+        "I've realized that my interests are still just as broad as they were when I first started this series. So, I'm going back to calling this series \"biocomputing\".",
+        "Anyways, since finishing finals, I've been continuing my experiments on biological generalization using ProteinMod.",
+        "My previous experiments investigated measurement depth: how increasing the number of supervised observations affects generalization to unseen protein families. Now, I want to investigate biological breadth.",
+        "At a fixed training budget, does exposing a model to more diverse biological systems improve its ability to generalize beyond the systems it has already seen?",
+        "Today, I prepared a larger dataset consisting of:"
       ],
       "bullets": [
         "16 biological groups",
@@ -22,14 +25,10 @@ export const posts:Post[]=[
     },
     {
       "paragraphs": [
-        "I ran 437 biological overlap checks across the training, validation and test partitions, and all of them passed. I also repeated feature extraction for 192 variants and reproduced the features bit-for-bit.",
-        "My next experiment will investigate whether greater biological diversity helps us learn transferable models, select transferable models, or both. These are separate questions, as my previous measurement-depth experiment demonstrated."
-      ]
-    },
-    {
-      "paragraphs": [
-        "I did not train new predictive models during this dataset preparation stage, so I cannot yet conclude whether greater biological breadth improves generalization. The goal was to establish an experimental foundation that lets me distinguish those possibilities.",
-        "I'm increasingly interested not just in how much biological data we need, but in what biological data we need."
+        "I ran 437 checks for biological overlap between the training, validation, and test sets, all of which passed. I also repeated feature extraction for 192 variants and obtained identical results, bit-for-bit.",
+        "My next experiment is going to be about whether increasing biological diversity improves our ability to learn transferable models, select transferable models, or both.",
+        "Unfortunately, I didn't get to train new predictive models today, but today is still productive because I've established a foundation required to distinguish these possibilities.",
+        "I'm increasingly interested in not just how much biological data we need, but what biological data we need."
       ]
     }
   ]
