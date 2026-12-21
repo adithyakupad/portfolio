@@ -1,6 +1,40 @@
 export type Post={slug:string;title:string;category:string;date?:string;source?:string;intro:string;sections:{paragraphs:string[];bullets?:string[]}[]};
 export const posts:Post[]=[
 {
+  "slug": "what-biological-data-do-we-need",
+  "title": "What biological data do we need?",
+  "category": "Experiment",
+  "date": "Dec 20, 2026",
+  "source": "https://x.com/AdithyaUpad/status/2134868036569923705",
+  "intro": "My previous ProteinMod experiments investigated measurement depth: how collecting more supervised observations affects generalization to unseen protein families. Now I want to investigate biological breadth.",
+  "sections": [
+    {
+      "paragraphs": [
+        "At a fixed training budget, does exposing a model to a more diverse set of biological systems improve its ability to generalize beyond the systems it has already seen?",
+        "To establish a foundation for testing this question, I prepared a larger structural-feature dataset:"
+      ],
+      "bullets": [
+        "16 biological groups",
+        "20 protein constructs",
+        "1,280 experimentally measured variants",
+        "270 structural features per variant"
+      ]
+    },
+    {
+      "paragraphs": [
+        "I ran 437 biological overlap checks across the training, validation and test partitions, and all of them passed. I also repeated feature extraction for 192 variants and reproduced the features bit-for-bit.",
+        "My next experiment will investigate whether greater biological diversity helps us learn transferable models, select transferable models, or both. These are separate questions, as my previous measurement-depth experiment demonstrated."
+      ]
+    },
+    {
+      "paragraphs": [
+        "I did not train new predictive models during this dataset preparation stage, so I cannot yet conclude whether greater biological breadth improves generalization. The goal was to establish an experimental foundation that lets me distinguish those possibilities.",
+        "I'm increasingly interested not just in how much biological data we need, but in what biological data we need."
+      ]
+    }
+  ]
+},
+{
   "slug": "does-scaling-improve-biological-generalization-or-model-selection",
   "title": "Does scaling improve biological generalization or model selection?",
   "category": "Experiment",
