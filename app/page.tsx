@@ -9,13 +9,12 @@ export default function Home(){
  <div className="bio"><h1>hey, i&apos;m adithya.</h1><SocialIcons/>
  <p>I&apos;m a first-year biomedical engineering student at Georgia Tech.</p>
  <p>Currently, I&apos;m researching coronary plaque radiomics at the <a href="https://sites.gatech.edu/cfm/">Cardiovascular Fluid Mechanics Lab</a> under <a href="https://sites.gatech.edu/cfm/people/">René Mata</a>.</p>
- <p>My interest in ML initially grew out of wanting to understand the brain and develop better neuroprosthetics. Combined with my longstanding interest in synthetic biology, this has led me to explore how ML can be applied to biology more broadly.</p>
- <p>I&apos;m particularly interested in developing models that generalize across biological systems, improving their data and computational efficiency, and applying them to synthetic biology and protein engineering. I&apos;m also curious about how biological information processing could inform the development of better computational architectures.</p>
+ <p>Most of my initial research in ML came from wanting to understand the brain and develop better neuroprosthetics. Combined with my longstanding interest in synthetic biology, this has led me toward biological computing.</p>
+ <p>I&apos;m particularly interested in engineering living cells to perform computation and exploring how they could be integrated with electronics to develop more efficient computing architectures. I&apos;m also interested in bio-inspired computing and how advances in these areas could be applied to neurotechnology and human augmentation.</p>
+ <p>Through <a href="https://github.com/adithyakupad/proteinmod">ProteinMod</a>, I&apos;m currently exploring how ML models generalize across protein families.</p>
  <p>Some other things I&apos;ve done (and am doing):</p>
  <ul className="bio-achievements">
  <li>Received an Honorable Mention at the 2025 USA Biology Olympiad (top 125 nationally).</li>
- <li>Co-developed INSTINCT, a wearable sensory augmentation system, at HackGT.</li>
- <li>Working on EMG signal processing for prosthetic control with Georgia Tech Medical Robotics.</li>
  <li>Georgia Tech iGEM (coming soon!)</li>
  </ul>
  <p>Outside of research, I enjoy filmmaking, Carnatic music, and soccer. I&apos;m always up for discussing new ideas. <a href="mailto:adithya.k.upad@gmail.com">Get in touch!</a></p>
