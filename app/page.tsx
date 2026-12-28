@@ -9,7 +9,8 @@ export default function Home(){
  <div className="bio"><h1>hey, i&apos;m adithya.</h1><SocialIcons/>
  <p>I&apos;m a first-year biomedical engineering student at Georgia Tech.</p>
  <p>Currently, I&apos;m researching coronary plaque radiomics at the <a href="https://sites.gatech.edu/cfm/">Cardiovascular Fluid Mechanics Lab</a> under <a href="https://sites.gatech.edu/cfm/people/">René Mata</a>.</p>
- <p>My interests lie in biocomputing, particularly how we can understand and engineer the computational properties of living systems. I&apos;m interested in biological AI, programmable biology, and interfaces between biological and artificial intelligence.</p>
+ <p>My interest in ML initially grew out of wanting to understand the brain and develop better neuroprosthetics. Combined with my longstanding interest in synthetic biology, this has led me to explore how ML can be applied to biology more broadly.</p>
+ <p>I&apos;m particularly interested in developing models that generalize across biological systems, improving their data and computational efficiency, and applying them to synthetic biology and protein engineering. I&apos;m also curious about how biological information processing could inform the development of better computational architectures.</p>
  <p>Some other things I&apos;ve done (and am doing):</p>
  <ul className="bio-achievements">
  <li>Received an Honorable Mention at the 2025 USA Biology Olympiad (top 125 nationally).</li>
