@@ -1,5 +1,41 @@
-export type Post={slug:string;title:string;category:string;date?:string;source?:string;intro:string;sections:{paragraphs:string[];bullets?:string[]}[]};
+export type Post={slug:string;title:string;category:string;date?:string;source?:string;video?:{src:string;poster?:string;alt:string};intro:string;sections:{paragraphs:string[];bullets?:string[]}[]};
 export const posts:Post[]=[
+{
+  "slug": "better-representations-or-better-observations",
+  "title": "Better representations or better biological observations?",
+  "category": "Experiment",
+  "date": "Dec 27, 2026",
+  "source": "https://x.com/AdithyaUpad/status/2137377388346442157",
+  "intro": "Day 34/365 of learning biocomputing.",
+  "sections": [
+    {
+      "paragraphs": [
+        "I'm starting to realize that daily posting isn't beneficial if I'm not creating something substantial, so for the last few days I've been working on my ProteinMod experiments.",
+        "In my previous experiments, I looked at how model complexity, the amount of training data, and biological diversity affect generalization. This time, I wanted to see whether giving my models better representations of proteins would improve their ability to generalize.",
+        "After 588 new model fits, adding sequence information to my structural representations yielded:"
+      ],
+      "bullets": [
+        "Improvement in Spearman correlation: +0.0029",
+        "My predefined improvement threshold: +0.05",
+        "Improvement across 4 out of 8 test groups"
+      ]
+    },
+    {
+      "paragraphs": [
+        "Interestingly, I also found that I could reduce my structural representation from 270 to 94 dimensions simply by removing repeated feature blocks.",
+        "I then started looking into combining different types of experimental measurements. Out of 762 source entries, I couldn't establish a single dataset of complementary measurements that met all of my experimental criteria.",
+        "After 23,076 new model fits across these experiments, I'm increasingly interested in the distinction between learning more from the data we already have and acquiring biological information that we don't already have.",
+        "How much of the generalization problem in biological AI can be solved by developing better models, and how much requires us to rethink what we're measuring in the first place?",
+        "I made this animation with AI assistance using Python, Matplotlib, and FFmpeg."
+      ]
+    }
+  ],
+  "video": {
+    "src": "/projects/ProteinMod_E004_E005.mp4",
+    "poster": "/projects/ProteinMod_E004_E005-poster.jpg",
+    "alt": "ProteinMod E004 and E005 research animation: better representations and better biological observations (silent, 61 seconds)"
+  }
+},
 {
   "slug": "what-biological-data-do-we-need",
   "title": "What biological data do we need?",

@@ -1,9 +1,9 @@
-type Section={heading:string;paragraphs:string[];metrics?:{label:string;value:string}[]};
+type Section={heading:string;paragraphs:string[];metrics?:{label:string;value:string}[];video?:{src:string;poster?:string;alt:string}};
 type Study={context:string;summary:string;sections:Section[];sources?:{label:string;href:string}[]};
 export const caseStudies:Record<string,Study>={
   "proteinmod": {
     "context": "Independent research · Computational biology",
-    "summary": "I developed ProteinMod to investigate protein mutation-effect prediction, with a particular focus on why biological models fail to generalize to unseen protein families, and how representation, model expressivity, measurement depth and model selection affect transfer.",
+    "summary": "I developed ProteinMod to investigate protein mutation-effect prediction and why biological models struggle to generalize to unseen protein families. My experiments explore model expressivity, measurement depth, biological diversity, representation learning and the information contained in experimental observations.",
     "sections": [
       {
         "heading": "Representation and modeling",
@@ -133,10 +133,89 @@ export const caseStudies:Record<string,Study>={
         ]
       },
       {
+        "heading": "E003A and E003B: Testing biological breadth",
+        "paragraphs": [
+          "After preparing the expanded cohort, I investigated whether increasing biological breadth at a fixed measurement budget improved generalization to unseen groups. I also investigated whether increasing the diversity of the validation data improved model selection.",
+          "The observed gains were modest, and neither experiment met the predefined practical improvement criteria. Biological diversity remains a variable worth investigating, but these results do not establish a meaningful improvement in transfer under the tested configurations."
+        ]
+      },
+      {
+        "heading": "E004: Does representation enrichment improve generalization?",
+        "paragraphs": [
+          "I tested whether adding sequence-context information to structural protein representations improved generalization to unseen protein families. Across 588 new fits and 660 candidate evaluations, the primary improvement in mean held-out-group Spearman correlation was +0.002894, below the predefined threshold of +0.05. Four of eight evaluation groups improved, the leave-one-group-out gate failed, and all ten independent verification refits passed.",
+          "The tested enrichment did not demonstrate a meaningful practical improvement. I also found that removing repeated feature blocks reduced the 270-dimensional structural representation to 94 dimensions, a 65.2% reduction without losing the information in those repeated blocks. Other duplicate columns remain. Removing repeated inputs can change effective ridge regularization even when their information content is unchanged."
+        ],
+        "metrics": [
+          {
+            "label": "New candidate fits",
+            "value": "588"
+          },
+          {
+            "label": "Total candidate evaluations",
+            "value": "660"
+          },
+          {
+            "label": "Primary improvement in Spearman correlation",
+            "value": "+0.002894"
+          },
+          {
+            "label": "Predefined practical improvement threshold",
+            "value": "+0.05"
+          },
+          {
+            "label": "Evaluation groups improved",
+            "value": "4 / 8"
+          },
+          {
+            "label": "Independent verification refits passed",
+            "value": "10 / 10"
+          },
+          {
+            "label": "Structural dimensions after removing repeated blocks",
+            "value": "270 → 94"
+          }
+        ]
+      },
+      {
+        "heading": "E005: Acquiring complementary biological observations",
+        "paragraphs": [
+          "I then explored whether independently measured biological properties could provide complementary information. From 762 chemical-shift-derived source entries, I identified 30 region-level matches and 11 provisional matched constructs, but no complete experimental construct matches or certified complementary measurement cohorts.",
+          "A major challenge was matching the same protein constructs, molecular backgrounds, experimental conditions, residue ranges and physical properties across datasets. Having more data does not necessarily mean having more compatible biological information.",
+          "The matched-data qualification remains blocked; these findings do not establish that essential biological information is missing. They motivate investigating which measurements could actually improve generalization."
+        ],
+        "metrics": [
+          {
+            "label": "Source entries reviewed",
+            "value": "762"
+          },
+          {
+            "label": "Region-level matches",
+            "value": "30"
+          },
+          {
+            "label": "Provisional matched constructs",
+            "value": "11"
+          },
+          {
+            "label": "Complete experimental construct matches",
+            "value": "0"
+          },
+          {
+            "label": "Certified complementary measurement cohorts",
+            "value": "0"
+          }
+        ],
+        "video": {
+          "src": "/projects/ProteinMod_E004_E005.mp4",
+          "poster": "/projects/ProteinMod_E004_E005-poster.jpg",
+          "alt": "ProteinMod E004 and E005 research animation: better representations and better biological observations (silent, 61 seconds)"
+        }
+      },
+      {
         "heading": "Research direction",
         "paragraphs": [
-          "ProteinMod is now an experimental platform for my work on biological generalization, scaling and model identifiability. With the expanded dataset prepared, I want to distinguish collecting more measurements from existing biological systems from expanding the number of distinct systems represented in training and validation.",
-          "For example, with a budget of 4,000 protein mutation measurements, would allocating 1,000 measurements to each of four protein families or 100 measurements to each of 40 families improve transfer more? I am interested in how these choices affect both prediction and model selection, and whether similar tradeoffs arise when scaling neural decoding data across subjects. These are research questions, not findings from the experiments above."
+          "Across E001 through E004A, I completed 23,076 new candidate fits, excluding reused candidates and independent verification refits. These experiments investigated different questions and endpoints, not a single interchangeable performance metric.",
+          "I'm increasingly interested in the distinction between learning more from the biological data we already have and acquiring biological information that we don't already have. How much progress in biological AI will come from developing better models, and how much requires us to rethink what we should be measuring in the first place? This remains an open research question."
         ]
       }
     ],
@@ -172,6 +251,10 @@ export const caseStudies:Record<string,Study>={
       {
         "label": "E003 · Biological breadth dataset preparation",
         "href": "/writing/what-biological-data-do-we-need"
+      },
+      {
+        "label": "E004 and E005 · Better representations or better biological observations?",
+        "href": "/writing/better-representations-or-better-observations"
       }
     ]
   },
