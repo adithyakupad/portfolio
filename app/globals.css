@@ -194,3 +194,117 @@ body{transition:background-color .65s ease,color .65s ease}
 .theme-toggle .theme-thumb{width:40px;height:24px;border-radius:999px;left:3px;top:3px}
 .theme-toggle[aria-checked=true] .theme-thumb{transform:translateX(28px)}
 .theme-on{left:14px}.theme-off{right:10px}
+
+/* Living wordmark editorial system: paper, ink and crimson.
+   The living mark is the only ambient visual; content remains stationary. */
+:root{
+  --font-display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-reading:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-gloock:var(--font-display);
+  --font-body-serif:var(--font-reading);
+  --serif:var(--font-display);
+  --body-serif:var(--font-reading);
+  --fg:#f4f2ec;--muted:#a9a6a2;--line:#292929;--accent:#c45462;--surface:#0c0c0c;
+}
+:root[data-theme=light]{
+  --bg:#f4f2ec;--fg:#252421;--muted:#5b5750;--line:#d9d4ca;--accent:#922133;--surface:#ebe8e0;
+}
+body{font:16px/1.75 var(--font-reading);background:var(--bg);color:var(--fg)}
+.shell{
+  width:min(1080px,100%);max-width:1080px;margin:0 auto;padding:0 clamp(22px,4vw,48px);
+}
+.stripes,.bio-stencil{display:none}
+.editorial-header{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  padding:12px 0 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.living-wordmark{
+  display:block;position:relative;flex:0 1 400px;width:min(100%,400px);height:148px;
+  padding:0;overflow:hidden;text-align:left;border:0;background:transparent;
+}
+.home-header .living-wordmark{flex-basis:480px;width:min(100%,480px);height:180px}
+.living-wordmark canvas{display:block;width:100%;height:100%;pointer-events:none}
+.wordmark-fallback{
+  display:block;position:absolute;left:5%;top:50%;transform:translateY(-50%) skewX(-6deg);
+  font:650 clamp(48px,8vw,94px)/1 var(--font-display);letter-spacing:-.06em;color:var(--accent);
+}
+.living-wordmark[data-ready=true] .wordmark-fallback{display:none}
+.editorial-header nav{font:500 15px/1.3 var(--font-reading);gap:clamp(14px,2vw,23px);padding-bottom:5px}
+.editorial-header nav a{min-height:35px}
+.editorial-header nav a[aria-current=page]{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:6px}
+.editorial-header nav a:hover{color:var(--accent)}
+main{padding:42px 0 76px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.18;letter-spacing:-.032em;color:var(--fg)}
+h1{font-size:clamp(34px,4.6vw,54px);margin:0 0 22px}
+h2{font-size:clamp(22px,2.5vw,30px);margin:0 0 10px}
+h3{font-size:22px}
+p{color:var(--fg);margin:0 0 18px}
+.about{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(28px,5vw,54px);align-items:start}
+.portrait{width:100%;max-width:200px}
+.bio{max-width:660px}
+.bio h1{font-size:clamp(32px,4vw,46px);margin-bottom:14px}
+.bio p{color:var(--fg)}
+.bio a,.article a:not(.back),.entry p a,.links a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.socials{gap:16px;margin:0 0 25px}
+.socials svg{width:21px;height:21px}
+.bio .socials a{color:var(--muted)}
+.meta,.links,.writing-category,.writing-date,.back{
+  font:400 12px/1.55 var(--font-mono);letter-spacing:0;
+}
+.meta,.writing-category,.writing-date{color:var(--muted)}
+.entry .meta{margin-bottom:12px}
+.links{font-size:12px;gap:16px;margin:12px 0 20px}
+.intro{margin-bottom:24px}
+.intro p{color:var(--muted);max-width:70ch}
+.entry{padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.entry p{max-width:64ch}
+.entry.text-only>div{max-width:780px}
+.project-entry{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px}
+.project-entry.project-no-media{grid-template-columns:1fr}
+.project-title-link{gap:8px}
+.project-title-text{padding-bottom:2px}
+.project-title-arrow{width:.66em;height:.66em}
+.project-youtube,.project-video,.detail-media-inline{max-width:100%}
+.project-video,.project-youtube{border:1px solid var(--line)}
+.writing-page{max-width:920px}
+.writing-index{border-top:1px solid var(--line)}
+.writing-row{border-bottom:1px solid var(--line)}
+.writing-row-link{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:24px;align-items:center;padding:19px 0}
+.writing-row h2{font-size:19px;letter-spacing:-.015em;line-height:1.35;margin:0 0 3px;font-weight:600}
+.writing-row-link:hover h2,.writing-row-link:focus-visible h2{color:var(--accent)}
+.writing-date{white-space:nowrap;text-align:right}
+.writing-category{display:block;font-size:11px}
+.article,.writing-article,.project-case-study{max-width:760px}
+.writing-article{max-width:710px}
+.article h1{font-size:clamp(32px,4vw,46px);line-height:1.15}
+.article p,.article li{font-size:17px;line-height:1.75}
+.article .meta{font-size:12px;line-height:1.55}
+.article .case-lead{font-size:19px;line-height:1.65}
+.project-case-study section h2{font-size:25px}
+.case-metrics dt,.case-metrics dd{font-family:var(--font-mono);font-size:13px;line-height:1.6}
+.more-writing h2{font-size:24px}
+.poke-switch{font-family:var(--font-mono)}
+.poke-label,.poke-status{color:var(--muted)}
+@media(max-width:850px){
+  .editorial-header{align-items:flex-start}
+  .editorial-header nav{width:100%;padding-bottom:0;gap:16px}
+  .living-wordmark,.home-header .living-wordmark{width:min(100%,420px);flex-basis:min(100%,420px);height:145px}
+}
+@media(max-width:600px){
+  .shell{padding:0 20px}
+  .editorial-header{padding:5px 0 14px;gap:4px}
+  .living-wordmark,.home-header .living-wordmark{width:100%;flex-basis:100%;height:140px}
+  .editorial-header nav{gap:13px;font-size:14px}
+  .editorial-header nav a{min-height:32px}
+  .editorial-header .theme-toggle{margin-left:auto}
+  main{padding:32px 0 50px}
+  .about,.project-entry{grid-template-columns:1fr;gap:22px}
+  .portrait-column{gap:8px;align-items:center}
+  .portrait{max-width:132px}
+  .poke-switch{max-width:200px;flex:1 1 180px}
+  .writing-row-link{grid-template-columns:1fr;gap:4px;padding:16px 0}
+  .writing-date{text-align:left}
+  .writing-row h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.living-wordmark{transition:none}}
