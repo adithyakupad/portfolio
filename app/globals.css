@@ -322,3 +322,33 @@ body,h1,h2,h3,p,a,.meta,.writing-date,.writing-category,.poke-switch{
 /* Restore the signature three crimson bars without the ambient stencil. */
 .stripes{display:flex;pointer-events:none}
 @media(max-width:1270px){.shell{max-width:calc(100% - var(--stripe-reserve));margin-left:auto;margin-right:var(--stripe-reserve)}}
+
+/* The compact name remains readable; the larger living mark occupies the margin. */
+.editorial-header{align-items:center;padding:25px 0 20px;gap:20px}
+.editorial-header nav{padding-bottom:0;width:auto;flex-wrap:nowrap}
+.name-wordmark{display:inline-block;white-space:nowrap;font:700 clamp(22px,2.4vw,30px)/1.12 var(--font-display);letter-spacing:-.059em;color:var(--fg);transform:skewX(-6deg);padding:7px 2px 0 0}
+.name-wordmark:hover{color:var(--accent)}
+.flame-i{position:relative;display:inline-block}
+.name-flame{position:absolute;left:50%;bottom:.72em;transform:translateX(-48%) skewX(6deg);width:.31em;height:.43em;background:var(--accent);clip-path:polygon(49% 0,55% 17%,73% 36%,92% 52%,100% 72%,87% 90%,63% 100%,38% 99%,13% 89%,0 67%,20% 37%,24% 62%,38% 43%,47% 22%);}
+.name-flame:after{content:"";position:absolute;inset:42% 31% 4%;background:var(--bg);clip-path:polygon(52% 0,100% 68%,76% 100%,23% 100%,0 70%,37% 42%)}
+.living-margin{position:absolute;right:calc(100% - 25px);top:clamp(148px,23vh,265px);width:min(390px,calc((100vw - 1080px)/2 + 10px));height:clamp(285px,43vw,405px);display:flex;align-items:center;justify-content:center}
+.living-margin .living-wordmark{width:100%;height:100%;flex-basis:100%;overflow:hidden}
+.living-margin .wordmark-fallback{left:50%;transform:translate(-50%,-50%) skewX(-6deg);font-size:clamp(30px,4vw,80px)}
+.ascii-stripes{display:block;width:calc(3 * var(--stripe-width) + 2 * var(--stripe-gap));background:none}
+.ascii-stripes canvas{display:block;width:100%;height:100%}
+.protein-drift{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media(max-width:1370px){
+ .living-margin{display:none}
+ .living-margin-home{position:relative;display:flex;right:auto;top:auto;width:min(100%,340px);height:148px;margin:8px auto -15px}
+ .living-margin-home .living-wordmark{height:100%}
+}
+@media(max-width:850px){
+ .editorial-header{align-items:flex-start;gap:12px;padding:22px 0 16px}
+ .editorial-header nav{width:100%;flex-wrap:wrap;gap:16px}
+}
+@media(max-width:600px){
+ .editorial-header{gap:8px}
+ .name-wordmark{font-size:clamp(19px,5.4vw,26px)}
+ .editorial-header nav{gap:11px}
+ .living-margin-home{height:116px;margin:4px auto -13px}
+}
