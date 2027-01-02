@@ -408,3 +408,22 @@ body,h1,h2,h3,p,a,.meta,.writing-date,.writing-category,.poke-switch{
  .poke-chimchar{width:47px;height:59.26px;background-size:141px 59.26px}
  .poke-ligand{font-size:9px}
 }
+
+/* Phone-only masthead: one large living wordmark, followed by a single nav row. */
+@media(max-width:600px){
+ .editorial-header .name-wordmark{display:none}
+ .living-margin{order:-1;position:relative;display:flex;right:auto;top:auto;width:100%;height:clamp(116px,31vw,150px);margin:8px auto 0}
+ .living-margin .living-wordmark{height:100%;width:100%;flex-basis:100%}
+ .editorial-header{padding:0 0 10px;gap:0}
+ .editorial-header nav{width:100%;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:6px;font-size:14px}
+ .editorial-header nav a{min-height:42px;white-space:nowrap}
+ .editorial-header .theme-toggle{position:relative;top:auto;right:auto;margin:0;flex:none}
+}
+@media(max-width:350px){
+ .editorial-header nav{font-size:12.5px;gap:5px}
+ .editorial-header .theme-toggle{width:52px}
+ .editorial-header .theme-thumb{width:26px}
+ .editorial-header .theme-toggle[aria-checked=true] .theme-thumb{transform:translateX(18px)}
+ .editorial-header .theme-on{left:9px}
+ .editorial-header .theme-off{right:6px}
+}
