@@ -33,7 +33,7 @@ export function MolecularStripes(){
   const sc=stripe.getContext("2d"),dc=drift.getContext("2d");
   if(!sc||!dc)return;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
-  let width=0,height=0,ratio=1,sourceX=0,barWidth=0,raf=0,timer=0;
+  let width=0,height=0,ratio=1,sourceX=0,barWidth=0,raf=0,timer=0,mobileClipX=0;
   let proteins:Protein[]=[];
   let barGrains:BarGrain[]=[];
   let barRaf=0,barLeft=0,barTop=0,barW=0,barH=0,barFont=9;
@@ -106,39 +106,47 @@ export function MolecularStripes(){
    width=window.innerWidth;height=window.innerHeight;ratio=Math.min(devicePixelRatio||1,2);
    drift!.width=Math.round(width*ratio);drift!.height=Math.round(height*ratio);
    dc!.setTransform(ratio,0,0,ratio,0,0);proteins=[];cancelAnimationFrame(raf);raf=0;layoutBars();
+   // Reserve the actual reading column; even stray grains cannot cross it.
+   const shell=document.querySelector('.shell');
+   mobileClipX=shell?Math.max(0,shell.getBoundingClientRect().right-parseFloat(getComputedStyle(shell).paddingRight)+3):Math.max(0,sourceX-20);
   }
   function render(now:number){
    raf=0;dc!.clearRect(0,0,width,height);const colors=palette();
    proteins=proteins.filter(p=>now-p.born<10000);
-   dc!.font="500 8px ui-monospace, SFMono-Regular, Consolas, monospace";
+   const mobile=width<760;
+   dc!.save();
+   if(mobile){dc!.beginPath();dc!.rect(mobileClipX,0,Math.max(0,width-mobileClipX),height);dc!.clip()}
+   dc!.font=(mobile?"500 5.5px":"500 8px")+" ui-monospace, SFMono-Regular, Consolas, monospace";
    dc!.textAlign="center";dc!.textBaseline="middle";
    for(const p of proteins){
     const t=(now-p.born)/1000,fold=smooth(t/2.15),fade=1-smooth((t-6.1)/3.9),breakup=smooth((t-6.5)/3.5);
     const angle=p.rotation+p.spin*t,cs=Math.cos(angle),sn=Math.sin(angle);
-    const scale=width<760?.58:.86;
-    const centerX=p.x+p.vx*t,centerY=p.y+p.vy*t+Math.sin(t*.8)*5;
-    for(const g of p.grains){
+    const scale=mobile?.32:.86;
+    const centerX=p.x+p.vx*t*(mobile?.065:1),centerY=p.y+p.vy*t+Math.sin(t*.8)*(mobile?2:5);
+    for(let i=0;i<p.grains.length;i++){
+     if(mobile&&i%2)continue;
+     const g=p.grains[i];
      const gx=g.x*cs-g.z*sn,depth=g.x*sn+g.z*cs;
-     const x=centerX+(g.startX*(1-fold)+gx*fold)*scale+Math.cos(g.angle)*g.speed*breakup;
-     const y=centerY+(g.startY*(1-fold)+g.y*fold)*scale+Math.sin(g.angle)*g.speed*breakup;
-     dc!.globalAlpha=clamp(fade*(.2+.8*fold)*(.65+depth/150))*(g.highlight?.78:.65);
+     const x=centerX+(g.startX*(1-fold)+gx*fold)*scale+Math.cos(g.angle)*g.speed*breakup*(mobile?.24:1);
+     const y=centerY+(g.startY*(1-fold)+g.y*fold)*scale+Math.sin(g.angle)*g.speed*breakup*(mobile?.24:1);
+     dc!.globalAlpha=clamp(fade*(.2+.8*fold)*(.65+depth/150))*(mobile?(g.highlight?.48:.40):(g.highlight?.78:.65));
      dc!.fillStyle=g.highlight?colors[2]:colors[1];dc!.fillText(g.ch,x,y);
     }
    }
-   dc!.globalAlpha=1;
+   dc!.globalAlpha=1;dc!.restore();
    if(proteins.length&&!document.hidden&&!motion.matches)raf=requestAnimationFrame(render);
   }
   function schedule(first=false){
    clearTimeout(timer);
    if(motion.matches)return;
    timer=window.setTimeout(()=>{
-    if(!document.hidden&&width>=760&&proteins.length===0){
+    if(!document.hidden&&proteins.length===0){
      const y=height*(.16+Math.random()*.68);
      proteins.push(makeProtein(performance.now(),sourceX,y));
      if(!raf)raf=requestAnimationFrame(render);
     }
     schedule();
-   },first?3500+Math.random()*3500:11000+Math.random()*15000);
+   },first?3500+Math.random()*3500:width<760?16000+Math.random()*16000:11000+Math.random()*15000);
   }
   function motionChange(){resetBars();paintBars();cancelAnimationFrame(raf);raf=0;proteins=[];dc!.clearRect(0,0,width,height);schedule(true)}
   function visibility(){if(document.hidden){resetBars();paintBars();cancelAnimationFrame(raf);raf=0;proteins=[];dc!.clearRect(0,0,width,height)}else schedule(true)}
