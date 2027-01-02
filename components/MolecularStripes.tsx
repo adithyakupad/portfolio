@@ -5,6 +5,7 @@ const alphabet="ACDEFGHIKLMNPQRSTVWY";
 const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 const smooth=(n:number)=>{n=clamp(n);return n*n*(3-2*n)};
 type Grain={x:number;y:number;z:number;startX:number;startY:number;angle:number;speed:number;ch:string;highlight:boolean};
+type BarGrain={x:number;y:number;ch:string;highlight:boolean;alpha:number;angle:number;amplitude:number;dx:number;dy:number;vx:number;vy:number};
 type Protein={born:number;x:number;y:number;vx:number;vy:number;rotation:number;spin:number;grains:Grain[]};
 
 function makeProtein(now:number,x:number,y:number):Protein {
@@ -34,28 +35,77 @@ export function MolecularStripes(){
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   let width=0,height=0,ratio=1,sourceX=0,barWidth=0,raf=0,timer=0;
   let proteins:Protein[]=[];
+  let barGrains:BarGrain[]=[];
+  let barRaf=0,barLeft=0,barTop=0,barW=0,barH=0,barFont=9;
+  let lastMove=-Infinity,energy=0,mouseX=0,mouseY=0,windX=0,windY=0;
+  const seedRand=(n:number)=>{const r=Math.sin(n*127.1+311.7)*43758.5453;return r-Math.floor(r)};
+  const resetBars=()=>{energy=0;lastMove=-Infinity;windX=0;windY=0;cancelAnimationFrame(barRaf);barRaf=0;for(const g of barGrains)g.dx=g.dy=g.vx=g.vy=0;};
   const palette=()=>document.documentElement.dataset.theme==="dark"?["#b51630","#e05261","#f4f2ec"]:["#9d1830","#b82b43","#292522"];
-  function drawBars(){
-   const rect=stripe!.getBoundingClientRect();
+  // Build stable home positions from the three stripe columns. The extra
+  // transparent canvas margin allows individual grains to leave their strip.
+  function layoutBars(){
+   resetBars();
+   const rect=stripe!.getBoundingClientRect(),strip=stripe!.parentElement!.getBoundingClientRect();
    const style=getComputedStyle(document.documentElement);
    barWidth=parseFloat(style.getPropertyValue("--stripe-width"))||24;
    const gap=parseFloat(style.getPropertyValue("--stripe-gap"))||14;
-   stripe!.width=Math.round(rect.width*ratio);stripe!.height=Math.round(rect.height*ratio);
-   sc!.setTransform(ratio,0,0,ratio,0,0);sc!.clearRect(0,0,rect.width,rect.height);
-   const colors=palette(),cols=Math.max(1,Math.floor(barWidth/5.6)),step=barWidth/cols;
-   sc!.font="600 "+Math.min(9,step*1.56)+"px ui-monospace, SFMono-Regular, Consolas, monospace";
-   sc!.textAlign="center";sc!.textBaseline="middle";
-   for(let k=0;k<3;k++)for(let row=0;row<Math.ceil(rect.height/9);row++)for(let col=0;col<cols;col++){
-    const seed=(row*23+col*7+k*19)%101;
-    sc!.fillStyle=seed%13===0?colors[1]:colors[0];sc!.globalAlpha=seed%9===0?.60:.95;
-    sc!.fillText(alphabet[(row*7+col*3+k*11)%alphabet.length],k*(barWidth+gap)+(col+.5)*step,row*9+4);
+   barLeft=rect.left;barTop=rect.top;barW=rect.width;barH=rect.height;
+   stripe!.width=Math.round(barW*ratio);stripe!.height=Math.round(barH*ratio);
+   sc!.setTransform(ratio,0,0,ratio,0,0);
+   const offset=strip.left-rect.left,cols=Math.max(1,Math.floor(barWidth/5.6)),step=barWidth/cols;
+   barFont=Math.min(9,step*1.56);
+   barGrains=[];
+   for(let k=0;k<3;k++)for(let row=0;row<Math.ceil(barH/9);row++)for(let col=0;col<cols;col++){
+    const seed=(row*23+col*7+k*19)%101,index=barGrains.length;
+    barGrains.push({x:offset+k*(barWidth+gap)+(col+.5)*step,y:row*9+4,ch:alphabet[(row*7+col*3+k*11)%alphabet.length],highlight:seed%13===0,alpha:seed%9===0?.60:.95,angle:seedRand(index+17)*Math.PI*2,amplitude:6+seedRand(index+81)*13,dx:0,dy:0,vx:0,vy:0});
    }
-   sc!.globalAlpha=1;sourceX=rect.left+barWidth/2;
+   sourceX=strip.left+barWidth/2;
+   paintBars();
   }
+  function paintBars(){
+   const colors=palette();
+   sc!.clearRect(0,0,barW,barH);
+   sc!.font="600 "+barFont+"px ui-monospace, SFMono-Regular, Consolas, monospace";
+   sc!.textAlign="center";sc!.textBaseline="middle";
+   for(const g of barGrains){
+    sc!.fillStyle=g.highlight?colors[1]:colors[0];sc!.globalAlpha=g.alpha;
+    sc!.fillText(g.ch,g.x+g.dx,g.y+g.dy);
+   }
+   sc!.globalAlpha=1;
+  }
+  function scatterFrame(now:number){
+   barRaf=0;
+   if(now-lastMove>120)energy*=.79;else energy+=(1-energy)*.26;
+   windX*=.87;windY*=.87;
+   let peak=0;
+   for(const g of barGrains){
+    const dist2=(g.x-mouseX)**2+(g.y-mouseY)**2;
+    const influence=energy*Math.exp(-2*dist2/(38*38));
+    // Each grain is spring-bound to a unique home. Small, independently
+    // directed impulses avoid wave/ring deformation and preserve the bars.
+    const tx=influence*(Math.cos(g.angle)*g.amplitude+windX*4);
+    const ty=influence*(Math.sin(g.angle)*g.amplitude+windY*4);
+    g.vx=(g.vx+(tx-g.dx)*.19)*.73;g.vy=(g.vy+(ty-g.dy)*.19)*.73;
+    g.dx+=g.vx;g.dy+=g.vy;
+    peak=Math.max(peak,Math.abs(g.dx),Math.abs(g.dy),Math.abs(g.vx),Math.abs(g.vy));
+   }
+   if(energy<.006&&peak<.06){resetBars();paintBars();return}
+   paintBars();
+   barRaf=requestAnimationFrame(scatterFrame);
+  }
+  function stirBars(event:PointerEvent){
+   if(motion.matches||event.pointerType==="touch"||document.hidden)return;
+   const near=event.clientX>=barLeft+6&&event.clientX<=barLeft+barW-6&&event.clientY>=barTop&&event.clientY<=barTop+barH;
+   if(!near){lastMove=-Infinity;return}
+   const x=event.clientX-barLeft,y=event.clientY-barTop,now=performance.now();
+   if(now-lastMove<170){windX=Math.max(-1,Math.min(1,(x-mouseX)/10));windY=Math.max(-1,Math.min(1,(y-mouseY)/10))}else windX=windY=0;
+   mouseX=x;mouseY=y;lastMove=now;if(!barRaf)barRaf=requestAnimationFrame(scatterFrame);
+  }
+  function leaveBars(){lastMove=-Infinity}
   function resize(){
    width=window.innerWidth;height=window.innerHeight;ratio=Math.min(devicePixelRatio||1,2);
    drift!.width=Math.round(width*ratio);drift!.height=Math.round(height*ratio);
-   dc!.setTransform(ratio,0,0,ratio,0,0);proteins=[];cancelAnimationFrame(raf);raf=0;drawBars();
+   dc!.setTransform(ratio,0,0,ratio,0,0);proteins=[];cancelAnimationFrame(raf);raf=0;layoutBars();
   }
   function render(now:number){
    raf=0;dc!.clearRect(0,0,width,height);const colors=palette();
@@ -90,12 +140,13 @@ export function MolecularStripes(){
     schedule();
    },first?3500+Math.random()*3500:11000+Math.random()*15000);
   }
-  function motionChange(){cancelAnimationFrame(raf);raf=0;proteins=[];dc!.clearRect(0,0,width,height);schedule(true)}
-  function visibility(){if(document.hidden){cancelAnimationFrame(raf);raf=0;proteins=[];dc!.clearRect(0,0,width,height)}else schedule(true)}
+  function motionChange(){resetBars();paintBars();cancelAnimationFrame(raf);raf=0;proteins=[];dc!.clearRect(0,0,width,height);schedule(true)}
+  function visibility(){if(document.hidden){resetBars();paintBars();cancelAnimationFrame(raf);raf=0;proteins=[];dc!.clearRect(0,0,width,height)}else schedule(true)}
   resize();schedule(true);
-  window.addEventListener("resize",resize);window.addEventListener("portfolio-theme",drawBars);
+  window.addEventListener("resize",resize);window.addEventListener("portfolio-theme",paintBars);
+  window.addEventListener("pointermove",stirBars,{passive:true});window.addEventListener("pointerout",leaveBars);
   motion.addEventListener("change",motionChange);document.addEventListener("visibilitychange",visibility);
-  return ()=>{clearTimeout(timer);cancelAnimationFrame(raf);window.removeEventListener("resize",resize);window.removeEventListener("portfolio-theme",drawBars);motion.removeEventListener("change",motionChange);document.removeEventListener("visibilitychange",visibility)};
+  return ()=>{clearTimeout(timer);cancelAnimationFrame(raf);cancelAnimationFrame(barRaf);window.removeEventListener("resize",resize);window.removeEventListener("portfolio-theme",paintBars);window.removeEventListener("pointermove",stirBars);window.removeEventListener("pointerout",leaveBars);motion.removeEventListener("change",motionChange);document.removeEventListener("visibilitychange",visibility)};
  },[]);
  return <div aria-hidden="true"><canvas className="protein-drift" ref={driftRef}/><div className="stripes ascii-stripes"><canvas ref={stripeRef}/></div></div>;
 }

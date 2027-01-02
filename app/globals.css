@@ -352,3 +352,9 @@ body,h1,h2,h3,p,a,.meta,.writing-date,.writing-category,.poke-switch{
  .editorial-header nav{gap:11px}
  .living-margin-home{height:116px;margin:4px auto -13px}
 }
+
+/* Room for a restrained scatter outside each molecular column. */
+.ascii-stripes canvas{width:calc(100% + 56px);margin-left:-28px}
+@media(min-width:1371px){
+ .living-margin .wordmark-fallback{transform:translate(-50%,-50%) rotate(-90deg) skewX(-6deg)}
+}
