@@ -440,3 +440,15 @@ html{scroll-padding-top:116px}
  .editorial-header{padding-top:5px;padding-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){.editorial-header{transition:none}}
+
+/* The mobile profile stays compact after removing the PokéSwitch. */
+@media(max-width:600px){
+ .about{grid-template-columns:clamp(88px,28vw,120px) minmax(0,1fr);column-gap:16px;row-gap:12px;align-items:center}
+ .about .portrait-column{display:block;grid-column:1;grid-row:1/span 2;align-self:center}
+ .about .portrait-column .portrait{width:100%;max-width:none}
+ .about .bio{display:contents}
+ .about .bio h1{grid-column:2;grid-row:1;align-self:end;margin:0}
+ .about .bio .socials{grid-column:2;grid-row:2;align-self:start;margin:0;gap:12px}
+ .about .bio>p{grid-column:1/-1;align-self:start;margin:0 0 8px}
+ .about .bio>p:first-of-type{margin-top:8px}
+}

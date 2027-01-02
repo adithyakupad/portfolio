@@ -6,14 +6,21 @@ const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 const smooth=(n:number)=>{n=clamp(n);return n*n*(3-2*n)};
 type Grain={x:number;y:number;z:number;startX:number;startY:number;angle:number;speed:number;ch:string;highlight:boolean};
 type BarGrain={x:number;y:number;ch:string;highlight:boolean;alpha:number;angle:number;amplitude:number;dx:number;dy:number;vx:number;vy:number};
-type Protein={born:number;x:number;y:number;vx:number;vy:number;rotation:number;spin:number;grains:Grain[]};
+type Protein={rare:boolean;born:number;x:number;y:number;vx:number;vy:number;rotation:number;spin:number;grains:Grain[]};
 
 function makeProtein(now:number,x:number,y:number):Protein {
  const grains:Grain[]=[];
  const phase=Math.random()*Math.PI*2;
+ const rare=Math.random()<.09;
  // A stylized folded chain: a short alpha helix with beta-sheet runs
  // and connecting loops. Not an experimentally measured structure.
- const points=Array.from({length:66},(_,i)=>{
+ const points=rare?Array.from({length:84},(_,i)=>{
+  // A rare, stylized beta-barrel-like fold with alternating strands and loops.
+  const strand=i/14, k=Math.floor(strand),u=strand-k;
+  const a=(k+.18*Math.sin(u*Math.PI))*Math.PI/3;
+  const r=33+4*Math.sin(u*Math.PI);
+  return {x:r*Math.cos(a),y:(k%2?1-2*u:2*u-1)*34,z:r*Math.sin(a)};
+ }):Array.from({length:66},(_,i)=>{
   const t=i/65;
   if(t<.36){const u=t/.36;return {x:-36+22*Math.cos(u*5*Math.PI),y:36-u*72,z:Math.sin(u*5*Math.PI)*17}}
   if(t<.47){const u=(t-.36)/.11;return {x:-58+u*86,y:-36-11*Math.sin(u*Math.PI),z:17*Math.sin(u*Math.PI)}}
@@ -21,7 +28,7 @@ function makeProtein(now:number,x:number,y:number):Protein {
   const u=(t-.85)/.15;return {x:28-u*56,y:36+12*Math.sin(u*Math.PI),z:0}
  });
  points.forEach((p,i)=>grains.push({...p,startX:(Math.random()-.5)*21,startY:(Math.random()-.5)*120,angle:Math.random()*Math.PI*2,speed:12+Math.random()*33,ch:alphabet[(i*7+Math.floor(phase*8))%alphabet.length],highlight:Math.random()<.15}));
- return {born:now,x,y,vx:-15-Math.random()*11,vy:(Math.random()-.5)*8,rotation:phase,spin:(Math.random()-.5)*.65,grains};
+ return {rare,born:now,x,y,vx:-15-Math.random()*11,vy:(Math.random()-.5)*8,rotation:phase,spin:(Math.random()-.5)*.65,grains};
 }
 
 export function MolecularStripes(){
@@ -130,7 +137,7 @@ export function MolecularStripes(){
      const x=centerX+(g.startX*(1-fold)+gx*fold)*scale+Math.cos(g.angle)*g.speed*breakup*(mobile?.24:1);
      const y=centerY+(g.startY*(1-fold)+g.y*fold)*scale+Math.sin(g.angle)*g.speed*breakup*(mobile?.24:1);
      dc!.globalAlpha=clamp(fade*(.2+.8*fold)*(.65+depth/150))*(mobile?(g.highlight?.48:.40):(g.highlight?.78:.65));
-     dc!.fillStyle=g.highlight?colors[2]:colors[1];dc!.fillText(g.ch,x,y);
+     dc!.fillStyle=g.highlight?colors[2]:p.rare?(document.documentElement.dataset.theme==='dark'?(i%5===0?'#ffe2a0':'#e2b553'):(i%5===0?'#b5791b':'#99620c')):colors[1];dc!.fillText(g.ch,x,y);
     }
    }
    dc!.globalAlpha=1;dc!.restore();
