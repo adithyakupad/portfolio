@@ -356,5 +356,6 @@ body,h1,h2,h3,p,a,.meta,.writing-date,.writing-category,.poke-switch{
 /* Room for a restrained scatter outside each molecular column. */
 .ascii-stripes canvas{width:calc(100% + 56px);margin-left:-28px}
 @media(min-width:1371px){
- .living-margin .wordmark-fallback{transform:translate(-50%,-50%) rotate(-90deg) skewX(-6deg)}
+ .living-margin{top:clamp(110px,14vh,160px);width:min(460px,calc((100vw - 1080px)/2 + 10px));height:clamp(420px,72vh,680px)}
+ .living-margin .wordmark-fallback{font-size:clamp(92px,11vh,142px);transform:translate(-50%,-50%) rotate(-90deg) skewX(-6deg)}
 }
