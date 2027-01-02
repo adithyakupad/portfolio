@@ -359,3 +359,52 @@ body,h1,h2,h3,p,a,.meta,.writing-date,.writing-category,.poke-switch{
  .living-margin{top:clamp(110px,14vh,160px);width:min(460px,calc((100vw - 1080px)/2 + 10px));height:clamp(420px,72vh,680px)}
  .living-margin .wordmark-fallback{font-size:clamp(92px,11vh,142px);transform:translate(-50%,-50%) rotate(-90deg) skewX(-6deg)}
 }
+
+/* Shared crimson family. Brighter ink in dark mode keeps links readable. */
+:root{--crimson:#b51630;--crimson-bright:#e05261;--stripe:var(--crimson);--accent:var(--crimson-bright)}
+:root[data-theme=light]{--crimson:#9d1830;--crimson-bright:#b82b43;--stripe:var(--crimson);--accent:var(--crimson)}
+.theme-toggle[aria-checked=true]{background:var(--crimson);border-color:var(--crimson)}
+.name-flame{background:var(--crimson-bright)}
+
+/* On phones the side margins become a compact, centered ASCII interaction.
+   Reserve a narrow stripe gutter and keep the reading column generous. */
+@media(max-width:760px){
+ .about,.project-entry{grid-template-columns:minmax(0,1fr);gap:22px}
+ .portrait-column{display:grid;grid-template-columns:minmax(0,132px) minmax(0,210px);gap:16px;max-width:380px;align-items:center}
+ .portrait-column .portrait{width:100%;max-width:132px}
+ .portrait-column .poke-switch{width:100%;min-width:0;max-width:none;margin:0}
+ .project-entry>div,.project-entry img,.project-entry iframe,.project-entry video{min-width:0;max-width:100%}
+}
+@media(max-width:600px){
+ :root{--stripe-width:5px;--stripe-gap:4px;--stripe-inset:5px;--stripe-reserve:34px}
+ .shell{width:calc(100% - var(--stripe-reserve));max-width:calc(100% - var(--stripe-reserve));margin:0 var(--stripe-reserve) 0 0;padding:0 12px 0 18px}
+ .editorial-header{position:relative;gap:12px;padding:23px 0 12px;align-items:center}
+ .name-wordmark{font-size:clamp(18px,5.4vw,25px);max-width:calc(100% - 66px)}
+ .editorial-header nav{width:100%;justify-content:space-between;gap:8px;flex-wrap:nowrap;font-size:14px}
+ .editorial-header nav a{min-height:39px}
+ .editorial-header .theme-toggle{position:absolute;top:21px;right:0;margin:0;width:60px;height:28px}
+ .editorial-header .theme-thumb{width:32px;height:20px;top:3px}
+ .editorial-header .theme-toggle[aria-checked=true] .theme-thumb{transform:translateX(20px)}
+ .editorial-header .theme-on{left:10px}
+ .editorial-header .theme-off{right:7px}
+ .living-margin-home{width:100%;height:120px;margin:0 auto -7px}
+ main{padding:24px 0 48px}
+ .portrait-column{grid-template-columns:minmax(0,clamp(84px,28vw,120px)) minmax(0,1fr);gap:10px}
+ .poke-stage{grid-template-columns:47px 53px 55px;gap:3px;height:90px}
+ .poke-ligand{min-width:0;font-size:10px;padding:3px 1px}
+ .poke-ball{width:53px;height:53px}
+ .poke-chimchar{width:55px;height:69.35px;background-size:165px 69.35px}
+ .poke-status{overflow-wrap:anywhere;font-size:10px}
+ .bio h1{font-size:clamp(27px,7.8vw,36px);margin-bottom:12px}
+ .socials{margin-bottom:18px}
+ .writing-row-link{gap:4px}
+ .article p,.article li{font-size:16px}
+}
+@media(max-width:350px){
+ .shell{padding-left:14px;padding-right:9px}
+ .editorial-header nav{font-size:13px;gap:6px}
+ .poke-stage{grid-template-columns:42px 45px 47px;gap:2px}
+ .poke-ball{width:45px;height:45px}
+ .poke-chimchar{width:47px;height:59.26px;background-size:141px 59.26px}
+ .poke-ligand{font-size:9px}
+}
