@@ -8,10 +8,9 @@ type Grain={x:number;y:number;z:number;startX:number;startY:number;angle:number;
 type BarGrain={x:number;y:number;ch:string;highlight:boolean;alpha:number;angle:number;amplitude:number;dx:number;dy:number;vx:number;vy:number};
 type Protein={rare:boolean;born:number;x:number;y:number;vx:number;vy:number;rotation:number;spin:number;grains:Grain[]};
 
-function makeProtein(now:number,x:number,y:number):Protein {
+function makeProtein(now:number,x:number,y:number,rare:boolean):Protein {
  const grains:Grain[]=[];
  const phase=Math.random()*Math.PI*2;
- const rare=Math.random()<.09;
  // A stylized folded chain: a short alpha helix with beta-sheet runs
  // and connecting loops. Not an experimentally measured structure.
  const points=rare?Array.from({length:84},(_,i)=>{
@@ -28,7 +27,7 @@ function makeProtein(now:number,x:number,y:number):Protein {
   const u=(t-.85)/.15;return {x:28-u*56,y:36+12*Math.sin(u*Math.PI),z:0}
  });
  points.forEach((p,i)=>grains.push({...p,startX:(Math.random()-.5)*21,startY:(Math.random()-.5)*120,angle:Math.random()*Math.PI*2,speed:12+Math.random()*33,ch:alphabet[(i*7+Math.floor(phase*8))%alphabet.length],highlight:Math.random()<.15}));
- return {rare,born:now,x,y,vx:-15-Math.random()*11,vy:(Math.random()-.5)*8,rotation:phase,spin:(Math.random()-.5)*.65,grains};
+ return {rare,born:now,x,y,vx:-32-Math.random()*12,vy:(Math.random()-.5)*8,rotation:phase,spin:(Math.random()-.5)*.65,grains};
 }
 
 export function MolecularStripes(){
@@ -42,6 +41,7 @@ export function MolecularStripes(){
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   let width=0,height=0,ratio=1,sourceX=0,barWidth=0,raf=0,timer=0,mobileClipX=0;
   let proteins:Protein[]=[];
+  let firstProtein=true;
   let barGrains:BarGrain[]=[];
   let barRaf=0,barLeft=0,barTop=0,barW=0,barH=0,barFont=9;
   let lastMove=-Infinity,energy=0,mouseX=0,mouseY=0,windX=0,windY=0;
@@ -119,17 +119,17 @@ export function MolecularStripes(){
   }
   function render(now:number){
    raf=0;dc!.clearRect(0,0,width,height);const colors=palette();
-   proteins=proteins.filter(p=>now-p.born<10000);
+   proteins=proteins.filter(p=>now-p.born<12500);
    const mobile=width<760;
    dc!.save();
    if(mobile){dc!.beginPath();dc!.rect(mobileClipX,0,Math.max(0,width-mobileClipX),height);dc!.clip()}
    dc!.font=(mobile?"500 5.5px":"500 8px")+" ui-monospace, SFMono-Regular, Consolas, monospace";
    dc!.textAlign="center";dc!.textBaseline="middle";
    for(const p of proteins){
-    const t=(now-p.born)/1000,fold=smooth(t/2.15),fade=1-smooth((t-6.1)/3.9),breakup=smooth((t-6.5)/3.5);
+    const t=(now-p.born)/1000,fold=smooth(t/2.15),fade=1-smooth((t-8.5)/4),breakup=smooth((t-8.8)/3.7);
     const angle=p.rotation+p.spin*t,cs=Math.cos(angle),sn=Math.sin(angle);
-    const scale=mobile?.32:.86;
-    const centerX=p.x+p.vx*t*(mobile?.065:1),centerY=p.y+p.vy*t+Math.sin(t*.8)*(mobile?2:5);
+    const scale=mobile?.32:.96;
+    const centerX=p.x+p.vx*t*(mobile?.032:1),centerY=p.y+p.vy*t*(mobile?2.5:1)+Math.sin(t*.8)*(mobile?2:5);
     for(let i=0;i<p.grains.length;i++){
      if(mobile&&i%2)continue;
      const g=p.grains[i];
@@ -138,6 +138,20 @@ export function MolecularStripes(){
      const y=centerY+(g.startY*(1-fold)+g.y*fold)*scale+Math.sin(g.angle)*g.speed*breakup*(mobile?.24:1);
      dc!.globalAlpha=clamp(fade*(.2+.8*fold)*(.65+depth/150))*(mobile?(g.highlight?.48:.40):(g.highlight?.78:.65));
      dc!.fillStyle=g.highlight?colors[2]:p.rare?(document.documentElement.dataset.theme==='dark'?(i%5===0?'#ffe2a0':'#e2b553'):(i%5===0?'#b5791b':'#99620c')):colors[1];dc!.fillText(g.ch,x,y);
+    }
+    // A rare encounter blooms into a brief gold ASCII constellation.
+    // Mobile shares the same clipped gutter, keeping the copy unobstructed.
+    if(p.rare&&t>.8&&t<3.2){
+     const u=(t-.8)/2.4;
+     dc!.save();dc!.font=(mobile?"600 6px":"600 10px")+" ui-monospace, SFMono-Regular, Consolas, monospace";
+     dc!.fillStyle=document.documentElement.dataset.theme==='dark'?'#ffe2a0':'#99620c';
+     dc!.shadowColor="#e2b553";dc!.shadowBlur=mobile?2:8;
+     for(let j=0;j<(mobile?14:32);j++){
+      const a=seedRand(j+410)*Math.PI*2,dist=(20+seedRand(j+89)*43)*u*(mobile?.35:1);
+      dc!.globalAlpha=Math.sin(u*Math.PI)*(mobile?.43:.9);
+      dc!.fillText(j%3===0?'*':'+',centerX+Math.cos(a)*dist,centerY+Math.sin(a)*dist);
+     }
+     dc!.restore();
     }
    }
    dc!.globalAlpha=1;dc!.restore();
@@ -149,7 +163,9 @@ export function MolecularStripes(){
    timer=window.setTimeout(()=>{
     if(!document.hidden&&proteins.length===0){
      const y=height*(.16+Math.random()*.68);
-     proteins.push(makeProtein(performance.now(),sourceX,y));
+     const rare=Math.random()<(firstProtein?1/4:1/8192);
+     firstProtein=false;
+     proteins.push(makeProtein(performance.now(),sourceX,y,rare));
      if(!raf)raf=requestAnimationFrame(render);
     }
     schedule();
